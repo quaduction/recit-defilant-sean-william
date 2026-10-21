@@ -86,14 +86,7 @@ Médias animables choisis :
 - [Prénom] : [image en calques / spritesheet / SVG préparé pour GSAP], pour le chapitre [numéro]
 - [Prénom] : [image en calques / spritesheet / SVG préparé pour GSAP], pour le chapitre [numéro]
 
-## 8. Les choix technologiques
 
-[Pour chaque outil, 1 ou 2 phrases : pourquoi lui, pour ce projet.]
-
-- **GSAP + ScrollTrigger** : [...]
-- **Vue.js (CDN)** : [...]
-- **Hébergement** : [...]
-- **Autres** (Anime.js, Chart.js, etc., s'il y a lieu) : [...]
 
 ## 9. Le calendrier de l'équipe (jusqu'au prototype du 13 nov.)
 
