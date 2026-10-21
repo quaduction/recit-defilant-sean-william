@@ -99,4 +99,4 @@ Médias animables choisis :
 
 ## 10. Les risques et le plan B
 
-[2 ou 3 risques, et ce que vous couperez ou simplifierez si le temps manque. Ex. « Si la spritesheet prend trop de temps, on réduit à 8 images. »]
+1. le 3D CSS pourrait afficher des problèmes sur mobile. Le plan B serait de remplacer les médias.
