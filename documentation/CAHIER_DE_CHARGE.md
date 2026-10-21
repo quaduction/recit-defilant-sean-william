@@ -8,7 +8,7 @@
 
 ## 1. Le concept
 
-Le défilant explicatif et immersif explique le jeu de société: *Les Colons de Catane*. Le récit s'adresse à ceux qui désirent apprendre le jeu. Le visiteur doit retenir comment fonctionne le jeu.
+Un défilant explicatif et immersif qui plonge dans le monde du jeu de société: *Les Colons de Catane*. Notre expérience a pour but de faire découvrir et expliquer les règles et l'univers de ce dernier. Le récit s'adresse à ceux qui désirent apprendre le jeu ou découvrir une nouvelle expérience.
 
 **En une phrase** : Un défilant explicatif et immersif du jeu de société: *Les Colons de Catane*.
 
