@@ -68,11 +68,11 @@ Un exemple d'objet chapitre, tel qu'il sera dans votre fichier JSON :
 
 L'API sera choisie au cours du mer. 11 nov. Pour l'instant, décrivez l'idée.
 
-- **Chapitre** : [numéro]
-- **La question** à laquelle le moment répond : [ex. combien de fois la Terre a-t-elle tremblé cette semaine?]
-- **Genre de données souhaitées** : [ex. la température heure par heure dans une ville]
-- **La forme imaginée** : [chiffre géant / une unité par donnée / barres / échelle / ligne du temps / autre]
-- **Ce qu'elles racontent dans le récit** : [1 ou 2 phrases : la chute]
+- **Chapitre** : 5
+- **La question** à laquelle le moment répond : distribution moyenne des jets de 2 dés
+- **Genre de données souhaitées** : distribution moyenne des jets de 2 dés
+- **La forme imaginée** : diagrame à barres montrant la distribution
+- **Ce qu'elles racontent dans le récit** : explication des chances de resources, transition vers voleur
 - **Pistes d'API, si vous en avez trouvé** : [facultatif]
 
 ## 7. L'inventaire des médias
