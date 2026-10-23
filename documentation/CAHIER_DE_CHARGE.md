@@ -1,34 +1,36 @@
 # Cahier de charges : [Titre du récit]
 
 **Équipe** : Sean Larry Driesen, William Briand, Luiz Felippe Avelino Sousa
-**Thème** : Explicatif: manuel interactif immersif de Les Colons de Catane
-**Brainstorm** : [Lien](https://www.figma.com/board/YLZS1cN6LlvTg4sB6ls1qt/Defilant?node-id=0-1&t=yLhdp3PkG0OwxT6A-1)
-**Storyboard Figma** : [Lien](https://www.figma.com/design/ueF9syOlZ9z3m5ZBAqPIHB/Defilant?node-id=0-1&t=ODzZpHPQVHwLqQkq-1)
+**Thème** : Explicatif: manuel interactif immersif de *Les Colons de Catane*
+**Brainstorm** : [Lien](https://www.figma.com/board/YLZS1cN6LlvTg4sB6ls1qt/Defilant)
+**Storyboard Figma** : [Lien](https://www.figma.com/design/ueF9syOlZ9z3m5ZBAqPIHB/Defilant)
 **Storyboard PDF** : INSERT HERE
 
 ## 1. Le concept
 
-[En 3 à 5 phrases : de quoi parle votre récit, quelle émotion ou quelle idée le visiteur doit retenir, et à qui il s'adresse.]
+Un défilant explicatif et immersif qui plonge dans le monde du jeu de société: *Les Colons de Catane*. Notre expérience a pour but de faire découvrir et expliquer les règles et l'univers de ce dernier. Le récit s'adresse à ceux qui désirent apprendre le jeu ou découvrir une nouvelle expérience.
 
-**En une phrase** : [votre récit résumé en une seule phrase]
+**En une phrase** : Un défilant explicatif et immersif du jeu de société: *Les Colons de Catane*.
 
 ## 2. Le storyboard
 
-[Le lien Figma, et 2 ou 3 phrases sur le déroulement général : comment le récit commence, où est le point culminant, comment il se termine.]
+[Lien](https://www.figma.com/design/ueF9syOlZ9z3m5ZBAqPIHB/Defilant)
+
+Le récit explique globalement ce qu'est le jeu de société *Les Colons de Catane* avant de rentrer dans les détails. En premier, l'on explique le plateau et les tuiles différentes, transionnant aux cartes de resources et aux batiments. Les méchaniques plus complexes mais plus excitentes sont ensuite expliqués.
 
 ## 3. Les chapitres
 
-| # | Titre            | Racontage                                                                        | Animation signature    | Médias              | Responsable |
-| - | ---------------- | -------------------------------------------------------------------------------- | ---------------------- | ------------------- | ----------- |
-| 1 | Survol           | Raconter Catan en 30 secondes                                                    | Parallax???            | CSS???              | Felipe      |
-| 2 | Plateau          | Expliquer les tuiles différentes                                                 | Tableau qui s'assemble | 5 Tuiles et 4 ports | William     |
-| 3 | Resources        | Expliquer les resources différentes                                              | ???                    | 4 Cartes            | Sean        |
-| 4 | Bâtiments        | Expliquer les bâtiments différents.                                              | Morph entre les types  | 4 bâtiments         | William     |
-| 5 | Dés              | Expliquer le role du dé.                                                         | Rouler les dés 3D      | Dés 3D              | William     |
-| 6 | Voleur           | Expliquer le role du voleur.                                                     | ???                    | Voleur              | Felipe      |
-| 7 | Cartes spéciales | Expliquer les cartes spéciales.                                                  | ???                    | 5 Cartes            | Sean        |
-| 8 | Échanges         | Expliquer les échanges entre joueurs, la banque et les ports.                    | ???                    | ???                 | Sean        |
-| 9 | Objectifs        | Expliquer 10 point pour gagner, route la plus longue, plus grande armée et carte | ???                    | ???                 | Felipe      |
+| # | Titre            | Racontage                                                                        | Animation signature    | Médias                      | Responsable |
+| - | ---------------- | -------------------------------------------------------------------------------- | ---------------------- | --------------------------- | ----------- |
+| 1 | Survol           | Raconter Catan en 30 secondes                                                    | Parallax               | Carton titre                | Felipe      |
+| 2 | Plateau          | Expliquer les tuiles différentes                                                 | Tableau qui s'assemble | 5 Tuiles et 4 ports         | William     |
+| 3 | Resources        | Expliquer les resources différentes                                              | ???                    | 4 Cartes                    | Sean        |
+| 4 | Bâtiments        | Expliquer les bâtiments différents.                                              | Morph entre les types  | 4 bâtiments                 | William     |
+| 5 | Dés              | Expliquer le role du dé.                                                         | Rouler les dés 3D      | Dés 3D                      | William     |
+| 6 | Voleur           | Expliquer le role du voleur.                                                     | CSS au defilement      | Voleur et dés               | Felipe      |
+| 7 | Cartes spéciales | Expliquer les cartes spéciales.                                                  | ???                    | 5 Cartes                    | Sean        |
+| 8 | Échanges         | Expliquer les échanges entre joueurs, la banque et les ports.                    | ???                    | ???                         | Sean        |
+| 9 | Objectifs        | Expliquer 10 point pour gagner, route la plus longue, plus grande armée et carte | CSS au defilement      | Bâtiments et 2 cartes bonus | Felipe      |
 
 Vérification : chaque technique (CSS au défilement, GSAP + ScrollTrigger, IntersectionObserver) apparaît au moins une fois.
 
@@ -97,4 +99,6 @@ Médias animables choisis :
 
 ## 10. Les risques et le plan B
 
-[2 ou 3 risques, et ce que vous couperez ou simplifierez si le temps manque. Ex. « Si la spritesheet prend trop de temps, on réduit à 8 images. »]
+1. le 3D CSS pourrait afficher des problèmes sur mobile. Le plan B serait de remplacer les médias.
+2. Il pourrait y avoir des complexités au niveau de l'usage GSAP, on pourrait diminuer son utilisation, réduire leur complexité et prioriser le CSS plus simple.
+3. Il pourrait y avoir des problèmes de performances, dans ce cas on va optimiser nos images et peut etre réduire le nombre d'éléments animés
