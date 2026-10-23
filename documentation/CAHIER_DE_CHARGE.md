@@ -100,3 +100,5 @@ Médias animables choisis :
 ## 10. Les risques et le plan B
 
 1. le 3D CSS pourrait afficher des problèmes sur mobile. Le plan B serait de remplacer les médias.
+2. Il pourrait y avoir des complexités au niveau de l'usage GSAP, on pourrait diminuer son utilisation, réduire leur complexité et prioriser le CSS plus simple.
+3. Il pourrait y avoir des problèmes de performances, dans ce cas on va optimiser nos images et peut etre réduire le nombre d'éléments animés
