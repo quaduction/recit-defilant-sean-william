@@ -20,32 +20,31 @@ Le récit explique globalement ce qu'est le jeu de société *Les Colons de Cata
 
 ## 3. Les chapitres
 
-| # | Titre            | Racontage                                                                        | Animation signature    | Médias                      | Responsable |
-| - | ---------------- | -------------------------------------------------------------------------------- | ---------------------- | --------------------------- | ----------- |
-| 1 | Survol           | Raconter Catan en 30 secondes                                                    | Parallax               | Carton titre                | Felipe      |
-| 2 | Plateau          | Expliquer les tuiles différentes                                                 | Tableau qui s'assemble | 5 Tuiles et 4 ports         | William     |
-| 3 | Resources        | Expliquer les resources différentes                                              | ???                    | 4 Cartes                    | Sean        |
-| 4 | Bâtiments        | Expliquer les bâtiments différents.                                              | Morph entre les types  | 4 bâtiments                 | William     |
-| 5 | Dés              | Expliquer le role du dé.                                                         | Rouler les dés 3D      | Dés 3D                      | William     |
-| 6 | Voleur           | Expliquer le role du voleur.                                                     | CSS au defilement      | Voleur et dés               | Felipe      |
-| 7 | Cartes spéciales | Expliquer les cartes spéciales.                                                  | ???                    | 5 Cartes                    | Sean        |
-| 8 | Échanges         | Expliquer les échanges entre joueurs, la banque et les ports.                    | ???                    | ???                         | Sean        |
-| 9 | Objectifs        | Expliquer 10 point pour gagner, route la plus longue, plus grande armée et carte | CSS au defilement      | Bâtiments et 2 cartes bonus | Felipe      |
+| # | Titre            | Racontage                                                                        | Animation signature                    | Médias                      | Responsable |
+| - | ---------------- | -------------------------------------------------------------------------------- | -------------------------------------- | --------------------------- | ----------- |
+| 1 | Survol           | Raconter Catan en 30 secondes                                                    | Parallax                               | Carton titre                | Felipe      |
+| 2 | Plateau          | Expliquer les tuiles différentes                                                 | Tableau qui s'assemble                 | 5 Tuiles et 4 ports         | William     |
+| 3 | Resources        | Expliquer les resources différentes                                              | GSAP + ScrollTrigger, piger les cartes | 4 Cartes                    | Sean        |
+| 4 | Bâtiments        | Expliquer les bâtiments différents.                                              | Morph entre les types                  | 4 bâtiments                 | William     |
+| 5 | Dés              | Expliquer le role du dé.                                                         | Rouler les dés 3D                      | Dés 3D                      | William     |
+| 6 | Voleur           | Expliquer le role du voleur.                                                     | CSS au defilement                      | Voleur et dés               | Felipe      |
+| 7 | Cartes spéciales | Expliquer les cartes spéciales.                                                  | GSAP + ScrollTrigger, piger les cartes | 5 Cartes                    | Sean        |
+| 8 | Échanges         | Expliquer les échanges entre joueurs, la banque et les ports.                    | IntersectionObserver                   | Banque                      | Sean        |
+| 9 | Objectifs        | Expliquer 10 point pour gagner, route la plus longue, plus grande armée et carte | CSS au defilement                      | Bâtiments et 2 cartes bonus | Felipe      |
 
 Vérification : chaque technique (CSS au défilement, GSAP + ScrollTrigger, IntersectionObserver) apparaît au moins une fois.
 
 ## 4. La matrice de responsabilités
 
-| Élément | Responsable | Ce que ça comprend |
-|---|---|---|
-| Chapitres [numéros] | [Prénom] | Contenu, intégration, animations |
-| Chapitres [numéros] | [Prénom] | Contenu, intégration, animations |
-| Média animable 1 : [format] | [Prénom] | Préparation et intégration |
-| Média animable 2 : [format] | [Prénom] | Préparation et intégration |
-| Composant Vue : [navigateur de chapitres ou barre de progression] | [Prénom] | |
-| *Fetch* externe et dataviz | [Prénom] | |
-| Chargement des chapitres (JSON) | [Prénom] | |
-| Structure commune (HTML, CSS de base, mise en page) | [Ensemble ou Prénom] | |
+| Élément            | Responsable | Ce que cela comprend      |
+| ------------------ | ----------- | ------------------------- |
+| Chapitres 1, 6, 9  | Felipe      | Médias, texte, animations |
+| Chapitres 2, 4 ,5  | William     | Médias, texte, animations |
+| Chapitres 3, 7, 8  | Sean        | Médias, animations        |
+| Composant Vue      | William     | Barre de progression      |
+| Fetch externe      | Felipe      |                           |
+| Chargement données | Sean        |                           |
+| Structure commune  | Sean        |                           |
 
 ## 5. Le modèle de données
 
@@ -77,25 +76,26 @@ L'API sera choisie au cours du mer. 11 nov. Pour l'instant, décrivez l'idée.
 
 ## 7. L'inventaire des médias
 
-| Média | Chapitre | Source (produit, banque, IA) | Format | Responsable |
-|---|---|---|---|---|
-| | | | | |
-
-Médias animables choisis :
-
-- [Prénom] : [image en calques / spritesheet / SVG préparé pour GSAP], pour le chapitre [numéro]
-- [Prénom] : [image en calques / spritesheet / SVG préparé pour GSAP], pour le chapitre [numéro]
-
-
+| Média              | Chapitre         | Source  | Format | Responsable |
+| ------------------ | ---------------- | ------- | ------ | ----------- |
+| Carton titre       | 1                | Produit | SVG    | Felipe      |
+| 5 tuiles           | 2, 3, 4, 5, 6, 8 | Produit | SVG    | William     |
+| 4 ports            | 2, 8             | Produit | SVG    | William     |
+| 4 cartes resources | 3, 4, 5, 6, 7, 8 | Produit | SVG    | Sean        |
+| 4 bâtiments        | 4, 5, 6, 7, 8, 9 | Produit | SVG    | William     |
+| Dés 3D             | 5, 6             | Produit | SVG    | William     |
+| Voleur             | 6                | Produit | SVG    | Felipe      |
+| 5 Cartes spéciales | 7, 9             | Produit | SVG    | Felipe      |
+| Banque             | 8                | Produit | SVG    | Sean        |
+| Figure joueur      | 8, 9             | Produit | SVG    | Sean        |
 
 ## 9. Le calendrier de l'équipe (jusqu'au prototype du 13 nov.)
 
-| Semaine | [Prénom] | [Prénom] |
-|---|---|---|
-| 23 oct. | | |
-| 28 oct. | | |
-| 4 nov. | | |
-| 11 nov. | | |
+| Semaine    | Sean                                                               | William                             | Felipe                              |
+| ---------- | ------------------------------------------------------------------ | ----------------------------------- | ----------------------------------- |
+| 26 octobre | Structure commune, chargement données, création médias, Chapitre 3 | Styles, Création médias, chapitre 2 | Styles, Création médias, chapitre 1 |
+| 2 novembre | Chapitre 3, 7                                                      | Chapitre 2, 4, Vue                  | Chapitre 1, 6, Fetch externe        |
+| 9 novembre | Chapitre 7, 8, finalisations                                       | Chapitre 4, 5, finalisations        | Chapitre 6, 9, finalisations        |
 
 ## 10. Les risques et le plan B
 
