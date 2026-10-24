@@ -4,7 +4,7 @@
 **Thème** : Explicatif: manuel interactif immersif de *Les Colons de Catane*
 **Brainstorm** : [Lien](https://www.figma.com/board/YLZS1cN6LlvTg4sB6ls1qt/Defilant)
 **Storyboard Figma** : [Lien](https://www.figma.com/design/ueF9syOlZ9z3m5ZBAqPIHB/Defilant)
-**Storyboard PDF** : INSERT HERE
+**Storyboard PDF** : [Lien](./Defilant.pdf)
 
 ## 1. Le concept
 
@@ -31,8 +31,6 @@ Le récit explique globalement ce qu'est le jeu de société *Les Colons de Cata
 | 7 | Cartes spéciales | Expliquer les cartes spéciales.                                                  | GSAP + ScrollTrigger, piger les cartes | 5 Cartes                    | Sean        |
 | 8 | Échanges         | Expliquer les échanges entre joueurs, la banque et les ports.                    | IntersectionObserver                   | Banque                      | Sean        |
 | 9 | Objectifs        | Expliquer 10 point pour gagner, route la plus longue, plus grande armée et carte | CSS au defilement                      | Bâtiments et 2 cartes bonus | Felipe      |
-
-Vérification : chaque technique (CSS au défilement, GSAP + ScrollTrigger, IntersectionObserver) apparaît au moins une fois.
 
 ## 4. La matrice de responsabilités
 
