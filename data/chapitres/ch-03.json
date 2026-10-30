@@ -1,0 +1,13 @@
+{
+  "id": "resources",
+  "numero": 3,
+  "titre": "",
+  "responsable": "",
+  "texte": ["", ""],
+  "contenu": {
+    "calques": [
+      { "src": "assets/images/", "vitesse": "" },
+      { "src": "assets/images/", "vitesse": "" }
+    ]
+  }
+}

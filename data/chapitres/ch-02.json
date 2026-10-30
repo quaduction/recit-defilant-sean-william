@@ -1,0 +1,13 @@
+{
+  "id": "plateau",
+  "numero": 2,
+  "titre": "",
+  "responsable": "",
+  "texte": ["", ""],
+  "contenu": {
+    "calques": [
+      { "src": "assets/images/", "vitesse": "" },
+      { "src": "assets/images/", "vitesse": "" }
+    ]
+  }
+}

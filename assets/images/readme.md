@@ -1,0 +1,1 @@
+Fichier dummy. À supprimer après l’ajout d’images.
