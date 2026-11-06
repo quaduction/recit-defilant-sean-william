@@ -5,3 +5,15 @@
 
 # Brainstorm
 ![Figjam](./figjam.png)
+
+# Questions Blocs
+1. Qu'est-ce que j'ai accompli depuis le dernier bloc? (Vous pouvez faire référence à vos commits.)
+    La structure commune et une animation de test.
+2. Quelle a été ma principale difficulté et comment je l'ai surmontée?
+    Je n'ai pas rencontré de difficultés.
+3. Qu'est-ce que j'ai appris que je ne savais pas avant?
+    J'ai appris comment utiliser gsap.
+4. Quelle est ma prochaine étape concrète?
+    Créer et animer mes médias.
+5. Si j'ai utilisé l'IA comme source pour un média : qu'est-ce que j'ai préparé moi-même, et qu'est-ce que ça m'a appris?
+    Je n'ai pas utilisé l'IA.
