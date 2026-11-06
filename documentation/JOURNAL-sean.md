@@ -7,6 +7,7 @@
 ![Figjam](./figjam.png)
 
 # Questions Blocs
+Bloc 2
 1. Qu'est-ce que j'ai accompli depuis le dernier bloc? (Vous pouvez faire référence à vos commits.)
     La structure commune et une animation de test.
 2. Quelle a été ma principale difficulté et comment je l'ai surmontée?
