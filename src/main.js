@@ -10,21 +10,21 @@ import * as ch09 from "./chapitres/ch-09.js";
 
 gsap.registerPlugin(ScrollTrigger);
 
-async function init() {
-  // 1. Charger les chapitres (voir « Du JSON aux chapitres »)
-  const chapters = await loadChapters();
+// async function init() {
+//   // 1. Charger les chapitres (voir « Du JSON aux chapitres »)
+//   const chapters = await loadChapters();
 
-  // 2. Le HTML de chaque chapitre, avec le module du même rang
-  const recit = document.querySelector("#recit");
-  recit.innerHTML = chapters
-    .map((chapter, index) => createChapter(chapter, chapterModules[index]))
-    .join("");
+//   // 2. Le HTML de chaque chapitre, avec le module du même rang
+//   const recit = document.querySelector("#recit");
+//   recit.innerHTML = chapters
+//     .map((chapter, index) => createChapter(chapter, chapterModules[index]))
+//     .join("");
 
-  // 3. Puis, chaque chapitre anime sa propre section
-  chapters.forEach((chapter, index) => {
-    const section = document.getElementById(chapter.id);
-    chapterModules[index].animate(section, chapter);
-  });
-}
+//   // 3. Puis, chaque chapitre anime sa propre section
+//   chapters.forEach((chapter, index) => {
+//     const section = document.getElementById(chapter.id);
+//     chapterModules[index].animate(section, chapter);
+//   });
+// }
 
-init();
+// init();
