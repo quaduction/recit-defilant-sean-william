@@ -8,6 +8,8 @@ import * as ch07 from "./chapitres/ch-07.js";
 import * as ch08 from "./chapitres/ch-08.js";
 import * as ch09 from "./chapitres/ch-09.js";
 
+gsap.registerPlugin(ScrollTrigger);
+
 async function init() {
   // 1. Charger les chapitres (voir « Du JSON aux chapitres »)
   const chapters = await loadChapters();
