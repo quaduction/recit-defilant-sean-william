@@ -11,10 +11,15 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/MorphSVGPlugin.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/DrawSVGPlugin.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vue@3.5.13/dist/vue.global.js"></script>
   <script type="module" src="./src/main.js" defer></script>
 </head>
 
 <body>
+  <div id="barre-progression" v-cloak>
+    <div class="progression" :style="{ transform: 'scaleX(' + progress + ')' }"></div>
+  </div>
+  
   <main id="recit">
     <section class="survol">
       <h1 class="titre-survol">Les Colons de<br>Catane</h2>
