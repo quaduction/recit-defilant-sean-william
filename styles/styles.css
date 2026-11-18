@@ -9,19 +9,5 @@
 @import url("chapitres/ch-08.css");
 @import url("chapitres/ch-09.css");
 
-body {
-  margin: 0;
-}
-
-.titre-survol {
-  margin: 0;
-  height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  font-family: Georgia, serif;
-  font-size: 8vw;
-  color: #fff39a;
-  background: linear-gradient(#a93236, #ee873e, #fff28a);
-}
+/* librairies */
+@import url("https://cdn.jsdelivr.net/gh/superwibr/facad3@HEAD/src/index.css") /* Facad3 */

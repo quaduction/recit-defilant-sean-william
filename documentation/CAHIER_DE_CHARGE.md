@@ -43,6 +43,7 @@ Le récit explique globalement ce qu'est le jeu de société *Les Colons de Cata
 | Fetch externe      | Felipe      |                           |
 | Chargement données | Sean        |                           |
 | Structure commune  | Sean        |                           |
+| SVGMorph           | William     |                           |
 
 ## 5. Le modèle de données
 
