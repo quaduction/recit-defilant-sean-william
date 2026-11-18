@@ -8,7 +8,7 @@ gsap.set(".carte-bois", {
     y: 0
 });
 
-const tl = gsap.timeline();
+const t3 = gsap.timeline();
 
-tl.to(".titre-resources", { autoAlpha: 1, duration: 1 })
-tl.to(".carte-bois", { x: 900, y: -175, duration: 1.25 })
+t3.to(".titre-resources", { autoAlpha: 1, duration: 1 })
+t3.to(".carte-bois", { x: 900, y: -175, duration: 1.25 })
