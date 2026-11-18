@@ -33,6 +33,6 @@
   backface-visibility: hidden;
 }
 
-.carte .faceroute, .carte .facearmy, .carte .carte-bois, .carte .carte-brique, .carte .carte-roche, .carte .carte-ble, .carte .carte-mouton, .carte .carte-speciale {
+.carte .faceroute, .carte .facearmy, .carte .carte-bois, .carte .carte-brique, .carte .carte-roche, .carte .carte-ble, .carte .carte-mouton, .carte .carte-speciale, .carte-echange-sheep, .carte-echange-brique {
   transform: rotateY(180deg);
 }
