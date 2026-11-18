@@ -8,3 +8,6 @@
 @import url("chapitres/ch-07.css");
 @import url("chapitres/ch-08.css");
 @import url("chapitres/ch-09.css");
+
+/* librairies */
+@import url("https://cdn.jsdelivr.net/gh/superwibr/facad3@HEAD/src/index.css") /* Facad3 */
