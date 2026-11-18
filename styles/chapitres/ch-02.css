@@ -1,4 +1,62 @@
 /* Chapitre 2 : responsable, William */
 #plateau {
+    height: 300vh;
+    position: relative;
 
+    view-timeline-name: --pin-timeline;
+    view-timeline-axis: block;
+
+    .pinned-container {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        overflow: hidden;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .board-tile {
+        clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); /* hexagone */
+
+        display: grid;
+        place-items: center;
+    }
+
+    .number,
+    .resource {
+        --color: #00000000;
+        --z: 10px;
+    }
+
+    .resource {
+        display: grid;
+        place-items: center;
+
+        color: #283029;
+        font-size: 22px;
+        font-weight: 500;
+    }
+
+    .number {
+        --w: 34px;
+        --h: 34px;
+        --color: #f3ead7;
+
+        display: grid;
+        place-items: center;
+
+        border-radius: 50%;
+
+        border: 1px solid rgba(35, 39, 32, .55);
+        color: #252923;
+
+        font: 600 15px/1 Georgia, serif;
+        box-shadow: 0 2px 4px #0002;
+    }
+
+    .number.red {
+        color: #a34b37;
+    }
 }
