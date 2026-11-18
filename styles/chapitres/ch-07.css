@@ -1,4 +1,15 @@
 /* Chapitre 7 : responsable, Sean */
 #cartes-speciales {
+    width: 100%;
+    min-width: 15rem;
+    height: 100vh;
 
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+#recit .carte {
+    width: 7rem;
 }

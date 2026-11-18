@@ -37,7 +37,50 @@
     </section>
 
     <section id="resources">
-      <h2 class="titre-resources">Resources</h2>
+      <div class="resources-container-left"></div>
+      <p>La carte bois est produite par les tuiles forêts.</p>
+      </div>
+      <div class="resources-container-center">
+        <h2 class="titre-resources">Resources</h2>
+        <p class="texte-resources">Les cartes de resources sont les monnaies courrantes de Catane. Ce sont la carte mouton,
+          la
+          carte bois, la carte brique, la carte roche, et la carte blé. Chaque carte est produite par sa tuile spécifique
+          sur
+          la carte lorsque la somme des dés tombe sur le numéro de la tuile correspondante.</p>
+      </div>
+      <div class="resources-container-right">
+        <div class="carte">
+          <div class="carte-interieur">
+            <img class="dos" src="./assets/images/cardunknown.svg" alt="Dos de la carte">
+            <img class="carte-bois" src="./assets/images/cardtree.svg" alt="Carte bois">
+          </div>
+        </div>
+        <div class="carte">
+          <div class="carte-interieur">
+            <img class="dos" src="./assets/images/cardunknown.svg" alt="Dos de la carte">
+            <img class="carte-roche" src="./assets/images/cardrock.svg" alt="Carte bois">
+          </div>
+        </div>
+        <div class="carte">
+          <div class="carte-interieur">
+            <img class="dos" src="./assets/images/cardunknown.svg" alt="Dos de la carte">
+            <img class="carte-mouton" src="./assets/images/cardsheep.svg" alt="Carte bois">
+          </div>
+        </div>
+        <div class="carte">
+          <div class="carte-interieur">
+            <img class="dos" src="./assets/images/cardunknown.svg" alt="Dos de la carte">
+            <img class="carte-brique" src="./assets/images/cardbrick.svg" alt="Carte bois">
+          </div>
+        </div>
+    
+        <div class="carte">
+          <div class="carte-interieur">
+            <img class="dos" src="./assets/images/cardunknown.svg" alt="Dos de la carte">
+            <img class="carte-ble" src="./assets/images/cardwheat.svg" alt="Carte bois">
+          </div>
+        </div>
+      </div>
     </section>
 
     <section class="batiments"></section>
@@ -111,9 +154,52 @@
 
     <section id="voleur"></section>
 
-    <section id="cartes-speciales"></section>
+    <section id="cartes-speciales">
+      <h2 class="titre-cartes-speciales">Cartes spéciales</h2>
+      <p class="texte-cartes-speciales">Certaines cartes spéciales existent. Ces cartes sont acquéris en échangeant un
+        mouton, un blé et un bois pour une carte spéciale, tant qu'il y en a de disponible. Parmi les cartes spéciales sont
+        le +2, qui donne deux nouvelles cartes au joueur qui l'utilise et ce dernier décide de quelle carte resource il
+        s'agit.</p>
+      <div class="carte">
+        <div class="carte-interieur">
+          <img class="dos" src="./assets/images/cardunknown.svg" alt="Dos de la carte">
+          <img class="carte-speciale" src="./assets/images/cardplustwo.svg" alt="Carte bois">
+        </div>
+      </div>
+    </section>
 
-    <section class="echanges"></section>
+    <section id="echanges" class="echanges">
+      <div class="echanges-container-top">
+        <h2 class="titre-echanges">Échanges</h2>
+        <p class="texte-echanges">Les joueurs peuvent s'échanger librement n'importe quelle carte entre eux. Un joueur peut
+          également demander une de n'importe quelle carte de la banque pour quatre cartes de la même resource ou trois
+          cartes de la même resource si le port correspondant est acquis ou deux cartes d'une resource spécifique d'un port
+          correspondant.</p>
+      </div>
+      <div class="echanges-container-bottom">
+      <div class="echanges-container-left">
+        <img src="./assets/images/person.svg" alt="joueur" class="personne">
+        <div class="carte">
+          <div class="carte-interieur">
+            <img class="dos" src="./assets/images/cardunknown.svg" alt="Dos de la carte">
+            <img class="carte-echange-brique" src="./assets/images/cardbrick.svg" alt="Carte bois">
+          </div>
+        </div>
+      </div>
+      <div class="echanges-container-center">
+        <img src="./assets/images/bank.svg" alt="banque" class="bank">
+      </div>
+      <div class="echanges-container-right">
+        <img src="./assets/images/person.svg" alt="joueur" class="personne">
+        <div class="carte">
+          <div class="carte-interieur">
+            <img class="dos" src="./assets/images/cardunknown.svg" alt="Dos de la carte">
+            <img class="carte-echange-sheep" src="./assets/images/cardsheep.svg" alt="Carte bois">
+          </div>
+        </div>
+      </div>
+      </div>
+    </section>
 
     <section class="objectifs">
       <h2 class="titre-objectifs">Objectif</h2>
@@ -143,8 +229,6 @@
         premier joueur à jouer 3 cartes chevaliers. Cependant, faites attention ! Un autre joueur peut réclamer cette
         carte s’il joue plus de chevaliers que vous. </p>
     </section>
-
-    <section id="echanges"></section>
     
     <section id="objectifs"></section>
   </main>

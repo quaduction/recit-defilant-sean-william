@@ -13,7 +13,7 @@ gsap.from(".texte-survol", {
   duration: 1,
   scrollTrigger: {
     trigger: ".texte-survol",
-    start: "top 80%",
+    start: "top bottom",
     once: true
   }
 });
@@ -23,8 +23,8 @@ gsap.from(".texte-voleur", {
   y: 50,
   duration: 1,
   scrollTrigger: {
-    trigger: ".texte-survol",
-    start: "top 60%",
+    trigger: ".texte-voleur",
+    start: "top bottom",
     once: true
   }
 });
@@ -34,8 +34,8 @@ gsap.from(".texte-objectif", {
   y: 50,
   duration: 1,
   scrollTrigger: {
-    trigger: ".texte-survol",
-    start: "top 10%",
+    trigger: ".texte-objectif",
+    start: "top bottom",
     once: true
   }
 });
@@ -45,7 +45,7 @@ gsap.from(".voleur svg path", {
   duration: 2,
   scrollTrigger: {
     trigger: ".voleur",
-    start: "top 70%",
+    start: "top bottom",
     once: true
   }
 });
