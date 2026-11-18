@@ -1,4 +1,82 @@
 /* Chapitre 1 : responsable, Felipe */
-#survol {
+#recit p {
+  width: 35%;
+  margin-left: 4%;
+  font-size: 24px;
+  text-align: justify;
+}
 
+#recit .texte-survol {
+  width: auto;
+  margin: 0;
+  padding: 60px 25%;
+  text-align: justify;
+}
+
+#survol {
+    background: #fff28a;
+}
+
+.voleur {
+  position: relative;
+}
+
+.voleur svg {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 150px;
+}
+
+.voleur svg path {
+  fill: none;
+  stroke: black;
+  stroke-width: 2;
+}
+
+.objectifs {
+  position: relative;
+}
+
+.cartes {
+  position: absolute;
+  left: 45%;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  gap: 20px;
+}
+
+.carte {
+  width: 200px;
+  height: 300px;
+  perspective: 1000px;
+}
+
+.carte-interieur {
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.6s;
+}
+
+.carte:hover .carte-interieur {
+  transform: rotateY(180deg);
+}
+
+.carte img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  backface-visibility: hidden;
+}
+
+.carte .faceroute {
+  transform: rotateY(180deg);
+}
+
+.carte .facearmy {
+  transform: rotateY(180deg);
 }
