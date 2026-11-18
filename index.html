@@ -56,16 +56,18 @@
         <div class="dice-container">
           <!-- Dé 1 -->
           <div class="die-wrapper">
-            <div id="die1-viewport" class="fcd3-viewport" style="--cam-rx:-20deg; --cam-ry:30deg;">
+            <div id="die1-viewport" class="fcd3-viewport" style="--cam-rx:-10deg; --cam-ry:20deg;">
               <div class="fcd3-camera">
                 <div class="fcd3-scene">
                   <!-- cube 100px -> 50px offset (moitié) -->
-                  <div class="fcd3-plane die-face fcd3-double-sided" style="--z:50px;">1</div>
-                  <div class="fcd3-plane die-face fcd3-double-sided" style="--z:-50px; --ry:180deg;">2</div>
-                  <div class="fcd3-plane die-face fcd3-double-sided" style="--x:50px; --ry:90deg;">3</div>
-                  <div class="fcd3-plane die-face fcd3-double-sided" style="--x:-50px; --ry:-90deg;">4</div>
-                  <div class="fcd3-plane die-face fcd3-double-sided" style="--y:-50px; --rx:90deg;">5</div>
-                  <div class="fcd3-plane die-face fcd3-double-sided" style="--y:50px; --rx:-90deg;">6</div>
+                  <div class="fcd3-object" id="rotor1">
+                    <div class="fcd3-plane die-face fcd3-double-sided" style="--z:50px;">1</div>
+                    <div class="fcd3-plane die-face fcd3-double-sided" style="--z:-50px; --ry:180deg;">2</div>
+                    <div class="fcd3-plane die-face fcd3-double-sided" style="--x:50px; --ry:90deg;">3</div>
+                    <div class="fcd3-plane die-face fcd3-double-sided" style="--x:-50px; --ry:-90deg;">4</div>
+                    <div class="fcd3-plane die-face fcd3-double-sided" style="--y:-50px; --rx:90deg;">5</div>
+                    <div class="fcd3-plane die-face fcd3-double-sided" style="--y:50px; --rx:-90deg;">6</div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -73,21 +75,25 @@
 
           <!-- Dé 2 -->
           <div class="die-wrapper">
-            <div id="die2-viewport" class="fcd3-viewport" style="--cam-rx:-20deg; --cam-ry:30deg;">
+            <div id="die2-viewport" class="fcd3-viewport" style="--cam-rx:-10deg; --cam-ry:20deg;">
               <div class="fcd3-camera">
                 <div class="fcd3-scene">
                   <!-- cube 100px -> 50px offset (moitié) -->
-                  <div class="fcd3-plane die-face fcd3-double-sided" style="--z:50px;">1</div>
-                  <div class="fcd3-plane die-face fcd3-double-sided" style="--z:-50px; --ry:180deg;">2</div>
-                  <div class="fcd3-plane die-face fcd3-double-sided" style="--x:50px; --ry:90deg;">3</div>
-                  <div class="fcd3-plane die-face fcd3-double-sided" style="--x:-50px; --ry:-90deg;">4</div>
-                  <div class="fcd3-plane die-face fcd3-double-sided" style="--y:-50px; --rx:90deg;">5</div>
-                  <div class="fcd3-plane die-face fcd3-double-sided" style="--y:50px; --rx:-90deg;">6</div>
+                  <div class="fcd3-object" id="rotor2">
+                    <div class="fcd3-plane die-face fcd3-double-sided" style="--z:50px;">1</div>
+                    <div class="fcd3-plane die-face fcd3-double-sided" style="--z:-50px; --ry:180deg;">2</div>
+                    <div class="fcd3-plane die-face fcd3-double-sided" style="--x:50px; --ry:90deg;">3</div>
+                    <div class="fcd3-plane die-face fcd3-double-sided" style="--x:-50px; --ry:-90deg;">4</div>
+                    <div class="fcd3-plane die-face fcd3-double-sided" style="--y:-50px; --rx:90deg;">5</div>
+                    <div class="fcd3-plane die-face fcd3-double-sided" style="--y:50px; --rx:-90deg;">6</div>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
+
         </div>
+
         <div class="bar-graph"></div>
       </div>
     </section>
