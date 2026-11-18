@@ -1,4 +1,29 @@
 /* Chapitre 3 : responsable, Sean */
 #resources {
+    width: 100%;
+    min-width: 15rem;
+    height: 100vh;
 
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
+
+.resources-container-center {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.resources-container-right, .resources-container-left {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
+
+#recit .carte {
+    width: 7rem;
 }
