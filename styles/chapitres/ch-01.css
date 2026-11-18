@@ -17,6 +17,23 @@
     background: #fff28a;
 }
 
+body {
+  margin: 0;
+}
+
+.titre-survol {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-family: Georgia, serif;
+  font-size: 8vw;
+  color: #fff39a;
+  background: linear-gradient(#a93236, #ee873e, #fff28a);
+}
+
 .voleur {
   position: relative;
 }
