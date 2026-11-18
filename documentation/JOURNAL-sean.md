@@ -18,3 +18,15 @@ Bloc 2
     Créer et animer mes médias.
 5. Si j'ai utilisé l'IA comme source pour un média : qu'est-ce que j'ai préparé moi-même, et qu'est-ce que ça m'a appris?
     Je n'ai pas utilisé l'IA.
+
+Bloc 3
+1. Qu'est-ce que j'ai accompli depuis le dernier bloc? (Vous pouvez faire référence à vos commits.)
+    Le début de chaque chapitre (commits ch 3,7,8) et les assets.
+2. Quelle a été ma principale difficulté et comment je l'ai surmontée?
+    Je n'ai pas rencontré de difficultés.
+3. Qu'est-ce que j'ai appris que je ne savais pas avant?
+    Je n'ai pas appris quelque chose de nouveau, j'ai utilisé mes conaissances existentes.
+4. Quelle est ma prochaine étape concrète?
+    Finir d'animer et polir les chapitres.
+5. Si j'ai utilisé l'IA comme source pour un média : qu'est-ce que j'ai préparé moi-même, et qu'est-ce que ça m'a appris?
+    Je n'ai pas utilisé l'IA.
