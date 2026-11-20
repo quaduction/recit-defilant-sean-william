@@ -1,4 +1,5 @@
-export function createProgressBar() {
+// responsable, Sean
+export const createProgressBar = () => {
     const app = Vue.createApp({
         data() {
             return {
