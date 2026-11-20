@@ -21,7 +21,7 @@
         clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); /* hexagone */
 
         --h: 110px;
-        --w: calc(0.866 * var(--h));
+        --w: calc(cos(30deg) * var(--h));
 
         display: grid;
         place-items: center;
