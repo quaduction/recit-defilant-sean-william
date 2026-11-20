@@ -68,5 +68,28 @@ const chapterModules = [ch01, ch02, ch03, ch04, ch05, ch06, ch07, ch08, ch09];
 const sections = document.querySelectorAll("section");
 
 sections.forEach((section, index) => {
-    (chapterModules[index].animate ?? function () { })(section);
+    (chapterModules[index]?.animate ?? function () { })(section);
 });
+
+Vue.createApp({
+    data() {
+        return {
+            chapters: sections,
+            activeChapterIndex: 0,
+            actif: 0
+        }
+    },
+    methods: {
+        goTo(id) {
+            const reduced = window.matchMedia(
+                "(prefers-reduced-motion: reduce)"
+            ).matches;
+            document.getElementById(id).scrollIntoView({
+                behavior: reduced ? "auto" : "smooth",
+            });
+        },
+    },
+    mounted(){
+        console.log(this.chapters)
+    }
+}).mount("#navigation");
