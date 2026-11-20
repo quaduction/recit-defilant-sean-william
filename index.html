@@ -22,7 +22,9 @@
   </div>
 
   <nav id="navigation" class="chapitres-nav"><ol>
-    <li v-for="(chapter, index) in chapters" :key="index"><a :href="'#' + chapter.id" @click.prevent="goTo(chapter.id)">{{chapter.id}}</a></li>
+    <li v-for="(chapter, index) in chapters" :key="index">
+      <a :href="'#' + chapter.id" @click.prevent="goTo(chapter.id)" :class="{ actif: activeChapterIndex == index}">{{chapter.id}}</a>
+    </li>
   </ol></nav>
 
   <main id="recit">

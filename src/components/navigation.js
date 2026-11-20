@@ -17,6 +17,19 @@ export const createNavigation = (sections) => {
                     behavior: reduced ? "auto" : "smooth",
                 });
             },
-        }
+            updateActive() {
+                const middle = window.innerHeight / 2;
+                this.chapters.forEach((chapter, index) => {
+                    const section = document.getElementById(chapter.id);
+                    if (section.getBoundingClientRect().top <= middle) {
+                        this.activeChapterIndex = index;
+                    }
+                });
+            },
+        },
+        mounted() {
+            window.addEventListener("scroll", this.updateActive);
+            this.updateActive();
+        },
     }).mount("#navigation");
 }

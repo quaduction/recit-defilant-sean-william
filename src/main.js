@@ -10,6 +10,7 @@ import * as ch09 from "./chapitres/ch-09.js";
 
 import { createNavigation } from "./components/navigation.js";
 import { createProgressBar } from "./components/progression.js";
+import { createTeamPanel } from "./components/teamPanel.js";
 
 gsap.registerPlugin(ScrollTrigger);
 gsap.registerPlugin(ScrollTrigger, DrawSVGPlugin);
