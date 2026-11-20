@@ -7,6 +7,7 @@ import * as ch06 from "./chapitres/ch-06.js";
 import * as ch07 from "./chapitres/ch-07.js";
 import * as ch08 from "./chapitres/ch-08.js";
 import * as ch09 from "./chapitres/ch-09.js";
+import { createProgressBar } from "./components/progression.js";
 
 gsap.registerPlugin(ScrollTrigger);
 gsap.registerPlugin(ScrollTrigger, DrawSVGPlugin);
@@ -66,6 +67,8 @@ createTeamPanel();
 const chapterModules = [ch01, ch02, ch03, ch04, ch05, ch06, ch07, ch08, ch09];
 
 const sections = document.querySelectorAll("section");
+
+window.nav = createProgressBar();
 
 sections.forEach((section, index) => {
     (chapterModules[index]?.animate ?? function () { })(section);
