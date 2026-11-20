@@ -79,3 +79,8 @@
   z-index: 1;
   inset: 0 0 auto 0;
 }
+
+/* vue cloak */
+[v-cloak] {
+    display: none;
+}

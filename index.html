@@ -21,7 +21,7 @@
     <div class="progression" :style="{ transform: 'scaleX(' + progress + ')' }"></div>
   </div>
 
-  <nav id="navigation" class="chapitres-nav"><ol>
+  <nav id="navigation" class="chapitres-nav" v-cloak><ol>
     <li v-for="(chapter, index) in chapters" :key="index">
       <a :href="'#' + chapter.id" @click.prevent="goTo(chapter.id)" :class="{ actif: activeChapterIndex == index}">{{chapter.id}}</a>
     </li>
