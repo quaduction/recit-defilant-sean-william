@@ -1,3 +1,7 @@
+:root {
+  --green:#4eff2b;
+}
+
 /* Cartes */
 .cartes {
   position: absolute;
@@ -35,4 +39,14 @@
 
 .carte .faceroute, .carte .facearmy, .carte .carte-bois, .carte .carte-brique, .carte .carte-roche, .carte .carte-ble, .carte .carte-mouton, .carte .carte-speciale, .carte-echange-sheep, .carte-echange-brique {
   transform: rotateY(180deg);
+}
+
+/* Barre de progression */
+.progression {
+  position: fixed;
+  background: var(--green);
+  height: 0.5rem;
+  transform-origin: left;
+  z-index: 1;
+  inset: 0 0 auto 0;
 }

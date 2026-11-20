@@ -39,7 +39,9 @@ Le récit explique globalement ce qu'est le jeu de société *Les Colons de Cata
 | Chapitres 1, 6, 9  | Felipe      | Médias, texte, animations |
 | Chapitres 2, 4 ,5  | William     | Médias, texte, animations |
 | Chapitres 3, 7, 8  | Sean        | Médias, animations        |
-| Composant Vue      | William     | Barre de progression      |
+| Composant Vue      | William     | Navigateur de chapitres   |
+| Composant Vue      | Sean        | Barre de progression      |
+| Composant Vue      | Felipe      | Crédits                   |
 | Fetch externe      | Felipe      |                           |
 | Chargement données | Sean        |                           |
 | Structure commune  | Sean        |                           |
