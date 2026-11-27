@@ -39,16 +39,20 @@ export const animate = (section) => {
             const icon = terrainIcons[kind];
 
             const tile = document.createElement("div");
-            tile.className = "fcd3-plane board-tile";
+            tile.className = "fcd3-object board-tile";
 
             // position de grille d"hexagones
             tile.style.setProperty("--x", `${(col - (count - 1) / 2) * stepX}px`);
             tile.style.setProperty("--y", `${(row - 2) * stepY}px`);
             tile.style.setProperty("--z", "0px");
 
-            tile.style.setProperty("--color", terrainColours[kind]);
+            const hexagon = document.createElement("div");
+            hexagon.className = "fcd3-plane hexagon";
+            hexagon.style.setProperty("--color", terrainColours[kind]);
 
-            tile.innerHTML = `<div class="fcd3-plane fcd3-billboard resource">${icon}</div>`;
+            tile.appendChild(hexagon);
+
+            tile.innerHTML += `<div class="fcd3-plane resource">${icon}</div>`;
 
             // wrapper pour l"animation de fly-in
             const flight = document.createElement("div");
@@ -56,9 +60,9 @@ export const animate = (section) => {
             if (kind !== "desert") {
                 const n = tokens[tokenIndex++];
                 const number = document.createElement("div");
-                number.className = `fcd3-plane fcd3-billboard-free number ${[6, 8].includes(n) ? "red" : ""}`;
+                number.className = `fcd3-plane fcd3-billboard number ${[6, 8].includes(n) ? "red" : ""}`;
                 number.textContent = n;
-                number.style.setProperty("--y", "0px");
+                number.style.setProperty("--z", "20px");
                 tile.appendChild(number);
             }
             flight.appendChild(tile);
