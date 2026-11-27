@@ -8,6 +8,10 @@ import * as ch07 from "./chapitres/ch-07.js";
 import * as ch08 from "./chapitres/ch-08.js";
 import * as ch09 from "./chapitres/ch-09.js";
 
+import { createNavigation } from "./components/navigation.js";
+import { createProgressBar } from "./components/progression.js";
+import { createTeamPanel } from "./components/teamPanel.js";
+
 gsap.registerPlugin(ScrollTrigger);
 gsap.registerPlugin(ScrollTrigger, DrawSVGPlugin);
 
@@ -30,43 +34,16 @@ gsap.registerPlugin(ScrollTrigger, DrawSVGPlugin);
 
 // init();
 
-export function createTeamPanel() {
-    Vue.createApp({
-        data() {
-            return {
-                members: [
-                    { nom: "William Briand", role: "chapitres 2, 4, 5" },
-                    { nom: "Sean Larry Driesen", role: "chapitres 3, 7 et 8" },
-                    { nom: "Luiz Felippe Avelino Sousa", role: "chapitres 1, 6 et 9" }
-                ],
-                isOpen: false
-            };
-        },
-        methods: {
-            toggle() {
-                this.isOpen = !this.isOpen;
-            },
-            close() {
-                this.isOpen = false;
-            },
-            closeOnEscape(event) {
-                if (event.key === "Escape") {
-                    this.close();
-                }
-            }
-        },
-        mounted() {
-            window.addEventListener("keydown", this.closeOnEscape);
-        }
-    }).mount("#equipe");
-}
-
-createTeamPanel();
-
 const chapterModules = [ch01, ch02, ch03, ch04, ch05, ch06, ch07, ch08, ch09];
 
 const sections = document.querySelectorAll("section");
 
+window.nav = createProgressBar();
+
 sections.forEach((section, index) => {
-    (chapterModules[index].animate ?? function () { })(section);
+    (chapterModules[index]?.animate ?? function () { })(section);
 });
+
+createTeamPanel();
+
+createNavigation(sections);
