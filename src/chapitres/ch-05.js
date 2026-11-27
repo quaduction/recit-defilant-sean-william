@@ -1,4 +1,44 @@
 // Chapitre 5 : responsable, William
+export const createMedia = () => `
+  <div class="pinned-container">
+    <div class="dice-container">
+      <div class="die-wrapper">
+        <div id="die1-viewport" class="fcd3-viewport" style="--cam-rx:-10deg; --cam-ry:20deg;">
+          <div class="fcd3-camera">
+            <div class="fcd3-scene">
+              <div class="fcd3-object" id="rotor1">
+                <div class="fcd3-plane die-face fcd3-double-sided" style="--z:50px;">1</div>
+                <div class="fcd3-plane die-face fcd3-double-sided" style="--z:-50px; --ry:180deg;">2</div>
+                <div class="fcd3-plane die-face fcd3-double-sided" style="--x:50px; --ry:90deg;">3</div>
+                <div class="fcd3-plane die-face fcd3-double-sided" style="--x:-50px; --ry:-90deg;">4</div>
+                <div class="fcd3-plane die-face fcd3-double-sided" style="--y:-50px; --rx:90deg;">5</div>
+                <div class="fcd3-plane die-face fcd3-double-sided" style="--y:50px; --rx:-90deg;">6</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="die-wrapper">
+        <div id="die2-viewport" class="fcd3-viewport" style="--cam-rx:-10deg; --cam-ry:20deg;">
+          <div class="fcd3-camera">
+            <div class="fcd3-scene">
+              <div class="fcd3-object" id="rotor2">
+                <div class="fcd3-plane die-face fcd3-double-sided" style="--z:50px;">1</div>
+                <div class="fcd3-plane die-face fcd3-double-sided" style="--z:-50px; --ry:180deg;">2</div>
+                <div class="fcd3-plane die-face fcd3-double-sided" style="--x:50px; --ry:90deg;">3</div>
+                <div class="fcd3-plane die-face fcd3-double-sided" style="--x:-50px; --ry:-90deg;">4</div>
+                <div class="fcd3-plane die-face fcd3-double-sided" style="--y:-50px; --rx:90deg;">5</div>
+                <div class="fcd3-plane die-face fcd3-double-sided" style="--y:50px; --rx:-90deg;">6</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="bar-graph"></div>
+  </div>
+`;
+
 export const animate = (section) => {
 
     const TOTAL_ROLLS = 100;

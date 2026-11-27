@@ -15,35 +15,43 @@ import { createTeamPanel } from "./components/teamPanel.js";
 gsap.registerPlugin(ScrollTrigger);
 gsap.registerPlugin(ScrollTrigger, DrawSVGPlugin);
 
-// async function init() {
-//   // 1. Charger les chapitres (voir « Du JSON aux chapitres »)
-//   const chapters = await loadChapters();
+const loadChapters = () => {
+    const chapters = [];
 
-//   // 2. Le HTML de chaque chapitre, avec le module du même rang
-//   const recit = document.querySelector("#recit");
-//   recit.innerHTML = chapters
-//     .map((chapter, index) => createChapter(chapter, chapterModules[index]))
-//     .join("");
+    for (let i = 1; i <= 9; i++) {
+        chapters.push(
+            fetch(`/data/chapitres/ch-${i.toString().padStart(2, "0")}.json`)
+                .then(res => res.json())
+        );
+    }
 
-//   // 3. Puis, chaque chapitre anime sa propre section
-//   chapters.forEach((chapter, index) => {
-//     const section = document.getElementById(chapter.id);
-//     chapterModules[index].animate(section, chapter);
-//   });
-// }
+return Promise.all(chapters);
+};
 
-// init();
+const createChapter = (ch, mod) => `<section id="${ch.id}">${mod.createMedia()}</section>`;
+
+const init = async () => {
+    // 1. Charger les chapitres (voir « Du JSON aux chapitres »)
+    const chapters = await loadChapters();
+
+    // 2. Le HTML de chaque chapitre, avec le module du même rang
+    const recit = document.querySelector("#recit");
+    recit.innerHTML = chapters
+        .map((chapter, index) => createChapter(chapter, chapterModules[index]))
+        .join("");
+
+    // 3. Puis, chaque chapitre anime sa propre section
+    chapters.forEach((chapter, index) => {
+        const section = document.getElementById(chapter.id);
+        (chapterModules[index]?.animate ?? function () { })(section, chapter);
+    });
+
+    const sections = Array.from(recit.querySelectorAll(":scope > section"));
+    window.nav = createProgressBar();
+    createTeamPanel();
+    createNavigation(sections);
+};
 
 const chapterModules = [ch01, ch02, ch03, ch04, ch05, ch06, ch07, ch08, ch09];
 
-const sections = document.querySelectorAll("section");
-
-window.nav = createProgressBar();
-
-sections.forEach((section, index) => {
-    (chapterModules[index]?.animate ?? function () { })(section);
-});
-
-createTeamPanel();
-
-createNavigation(sections);
+init();

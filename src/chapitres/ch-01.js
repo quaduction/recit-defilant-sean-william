@@ -1,4 +1,11 @@
 // Chapitre 1 : responsable, Felippe
+export const createMedia = () => `
+  <h1 class="titre-survol">Les Colons de<br>Catane</h1>
+  <p class="texte-survol">Bienvenu sur l’île de Catan, un paysage inhabité qui vous appartient. Foncez pour
+    établir votre colonie en rassemblant des ressources à proximité du terrain, en construisant vos
+    infrastructures et en créant des accords commerciaux avec vos rivaux! </p>
+`;
+
 export const animate = (section) => {
   gsap.set(".titre-survol", {
     autoAlpha: 0

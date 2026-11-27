@@ -1,4 +1,16 @@
 // Chapitre 2 : responsable, William
+export const createMedia = () => `
+  <div class="pinned-container">
+    <div id="board-viewport" class="fcd3-viewport" style="--cam-rx:45deg;">
+      <div class="fcd3-camera">
+        <div class="fcd3-scene">
+          <div class="fcd3-object fcd3-anchor" id="board"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+`;
+
 export const animate = (section) => {
     // générer le plateau
     const board = section.querySelector("#board");
