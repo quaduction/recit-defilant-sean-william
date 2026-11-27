@@ -25,7 +25,7 @@ const loadChapters = () => {
         );
     }
 
-return Promise.all(chapters);
+    return Promise.all(chapters);
 };
 
 const createChapter = (ch, mod) => `<section id="${ch.id}">${mod.createMedia()}</section>`;
