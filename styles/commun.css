@@ -1,5 +1,18 @@
 :root {
   --green:#4eff2b;
+  --white:#ffffff;
+}
+
+/* General */
+
+body {
+  font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+  color: var(--white);
+}
+
+section {
+  background: radial-gradient(circle,rgba(48, 76, 201, 1) 0%, rgba(0, 14, 77, 1) 100%);
+  height: 100vh;
 }
 
 /* Cartes */
