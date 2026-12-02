@@ -47,15 +47,15 @@ export const animate = (section) => {
   });
 
   const t8 = gsap.timeline(
-    {
-      scrollTrigger: {
-        trigger: ".echanges",
-        start: "top",
-        end: "+=300%",
-        scrub: true,
-        pin: true
-      },
-    }
+    // {
+    //   scrollTrigger: {
+    //     trigger: ".echanges",
+    //     start: "top",
+    //     end: "+=300%",
+    //     scrub: true,
+    //     pin: true
+    //   },
+    // }
   );
 
   t8.to(".carte-echange-brique", { x: -200, y: 0, duration: 1 })
