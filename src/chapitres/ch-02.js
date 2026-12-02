@@ -26,15 +26,12 @@ export const animate = (section) => {
         "forest", "pasture", "fields", "hills", "mountains",
         "forest", "pasture", "fields", "desert",
     ];
+    // shuffle
+    for (let i = terrain.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [terrain[i], terrain[j]] = [terrain[j], terrain[i]];
+    }
 
-    const terrainIcons = {
-        forest: "🌲",
-        pasture: "🐑",
-        fields: "🌾",
-        hills: "🧱",
-        mountains: "⛰️",
-        desert: "☀️"
-    };
     const terrainColours = {
         forest: "#728a6d",
         pasture: "#b5c39a",
@@ -44,16 +41,24 @@ export const animate = (section) => {
         desert: "#d4b88a"
     };
 
+    // Mapping des tuiles vers les images de cartes de ressources
+    const terrainCardImages = {
+        forest: "./assets/images/cardtree.svg",
+        pasture: "./assets/images/cardsheep.svg",
+        fields: "./assets/images/cardwheat.svg",
+        hills: "./assets/images/cardbrick.svg",
+        mountains: "./assets/images/cardrock.svg"
+    };
+
     let terrainIndex = 0, tokenIndex = 0;
     rows.forEach((count, row) => {
         for (let col = 0; col < count; col++) {
             const kind = terrain[terrainIndex];
-            const icon = terrainIcons[kind];
 
             const tile = document.createElement("div");
             tile.className = "fcd3-object board-tile";
 
-            // position de grille d"hexagones
+            // position de grille d'hexagones
             tile.style.setProperty("--x", `${(col - (count - 1) / 2) * stepX}px`);
             tile.style.setProperty("--y", `${(row - 2) * stepY}px`);
             tile.style.setProperty("--z", "0px");
@@ -64,19 +69,34 @@ export const animate = (section) => {
 
             tile.appendChild(hexagon);
 
-            tile.innerHTML += `<div class="fcd3-plane resource">${icon}</div>`;
-
-            // wrapper pour l"animation de fly-in
+            // wrapper pour l'animation de fly-in
             const flight = document.createElement("div");
             flight.className = "fcd3-object tile-flight";
+
             if (kind !== "desert") {
                 const n = tokens[tokenIndex++];
+
+                // Carte de ressource : taguée comme billboard et rotée pour tenir verticalement
+                const resourceCard = document.createElement("div");
+                resourceCard.className = "fcd3-plane fcd3-billboard resource";
+                resourceCard.style.setProperty("--z", "40px");
+                resourceCard.style.setProperty("--rx", "-60deg"); // Rotation pour tenir verticalement
+
+                const img = document.createElement("img");
+                img.src = terrainCardImages[kind];
+                img.alt = `Carte ${kind}`;
+
+                resourceCard.appendChild(img);
+                tile.appendChild(resourceCard);
+
+                // Jeton de numéro
                 const number = document.createElement("div");
                 number.className = `fcd3-plane fcd3-billboard number ${[6, 8].includes(n) ? "red" : ""}`;
                 number.textContent = n;
-                number.style.setProperty("--z", "20px");
+                number.style.setProperty("--z", "5px");
                 tile.appendChild(number);
             }
+
             flight.appendChild(tile);
             board.appendChild(flight);
 
@@ -85,7 +105,7 @@ export const animate = (section) => {
     });
 
     const flightTiles = Array.from(section.querySelectorAll(".tile-flight"));
-    const resourceIcons = Array.from(section.querySelectorAll(".resource"));
+    const resourceCards = Array.from(section.querySelectorAll(".resource"));
     const numberTokens = Array.from(section.querySelectorAll(".number"));
 
     // État initial de l'animation fly-in
@@ -104,7 +124,7 @@ export const animate = (section) => {
         });
     });
 
-    gsap.set(resourceIcons, { '--opacity': 0 });
+    gsap.set(resourceCards, { '--opacity': 1 });
     gsap.set(numberTokens, { '--opacity': 0 });
 
     // timeline
@@ -135,17 +155,18 @@ export const animate = (section) => {
             duration: 2.2,
             ease: "none"
         }, "+=0.15")
-        // icones
-        .to(resourceIcons, {
-            "--opacity": 1,
-            duration: 0.45,
-            stagger: 0.025
-        }, "+=0.1")
+        // jetons de numéro
         .to(numberTokens, {
             "--opacity": 1,
             duration: 0.45,
             ease: "power2.out",
             stagger: 0.03
-        }, "+=0.1");
-
+        }, "+=0.1")
+        // fade out resource pendant l'apparition des jetons
+        .to(resourceCards, {
+            "--opacity": 0,
+            duration: 0.45,
+            ease: "power2.out",
+            stagger: 0.03
+        }, "<");
 };
