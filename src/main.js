@@ -20,7 +20,7 @@ const loadChapters = () => {
 
     for (let i = 1; i <= 9; i++) {
         chapters.push(
-            fetch(`/data/chapitres/ch-${i.toString().padStart(2, "0")}.json`)
+            fetch(`./data/chapitres/ch-${i.toString().padStart(2, "0")}.json`)
                 .then(res => res.json())
         );
     }
