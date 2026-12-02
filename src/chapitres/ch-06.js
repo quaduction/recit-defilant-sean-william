@@ -9,6 +9,7 @@ export const createMedia = () => `
       hexagone.
       Jusqu’à ce qu’un autre 7 soit lancé et que le voleur se déplace, aucune ressource ne peut être produite à partir
       de cet hexagone. </p>
+      <p id="resultat-des">Résultat du lancer : <strong></strong></p>
     <svg width="108" height="250" viewBox="0 0 108 250" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path
         d="M56.5 248.5C22.9 249.7 5.5 242.333 1 238.5V213.5L11 197.5C5.5 186 1 155.4 1 131C1 106.6 14 77.8334 20.5 66.5001C14.5 44.5 14 1 56.5 1C91 4.5 91.8333 48.0001 85 66.5001C92 73.5 107 107 107 134.5C107 192 95.5 195.5 96 197.5C96.4 199.1 103.5 208.833 107 213.5V238.5C104.167 241.333 90.1 247.3 56.5 248.5Z"
@@ -18,11 +19,23 @@ export const createMedia = () => `
 `;
 
 export const animate = (section) => {
-    async function lancerDes() {
-        const reponse = await fetch("https://pixeltable.net/api/roll?dice=2d6");
-        const lancer = await reponse.json();
-        console.log(lancer.total);
-    }
 
-    lancerDes();
+  const resultat = section.querySelector("#resultat-des");
+  async function lancerDes() {
+    const reponse = await fetch("https://pixeltable.net/api/roll?dice=2d6");
+    const lancer = await reponse.json();
+    console.log(lancer.total);
+    resultat.querySelector("strong").textContent = lancer.total;
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+
+      lancerDes();
+      observer.unobserve(entry.target);
+    });
+  }, { rootMargin: "0px 0px 50% 0px" });
+
+  observer.observe(resultat);
 }
