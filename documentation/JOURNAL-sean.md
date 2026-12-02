@@ -30,3 +30,15 @@ Bloc 3
     Finir d'animer et polir les chapitres.
 5. Si j'ai utilisé l'IA comme source pour un média : qu'est-ce que j'ai préparé moi-même, et qu'est-ce que ça m'a appris?
     Je n'ai pas utilisé l'IA.
+
+Bloc 1
+1. Qu'est-ce que j'ai accompli depuis le dernier bloc? (Vous pouvez faire référence à vos commits.)
+    Le style commun du texte et du fond, la barre de progression, exporter les chapitres et animations dans les nouvelles fonctions.
+2. Quelle a été ma principale difficulté et comment je l'ai surmontée?
+    Ma difficulté principale a été de devoir réaliser que personne avant moi n'avais importé vue, donc mes tests sur ma composante vue ne se manifestaient pas.
+3. Qu'est-ce que j'ai appris que je ne savais pas avant?
+    J'ai appris à utiliser vue.js pour implémenter une barre de progression.
+4. Quelle est ma prochaine étape concrète?
+    Finir d'animer et polir les chapitres.
+5. Si j'ai utilisé l'IA comme source pour un média : qu'est-ce que j'ai préparé moi-même, et qu'est-ce que ça m'a appris?
+    Je n'ai pas utilisé l'IA.

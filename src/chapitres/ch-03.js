@@ -1,7 +1,11 @@
 // Chapitre 3 : responsable, Sean
 export const createMedia = () => `
   <div class="resources-container-left">
-    <p>La carte bois est produite par les tuiles forêts.</p>
+    <p class="texte-bois">La carte bois est produite par les tuiles forêts.</p>
+    <p class="texte-mouton">La carte mouton est produite par les tuiles champs de mouton.</p>
+    <p class="texte-brique">La carte brique est produite par les carrières de briques.</p>
+    <p class="texte-ble">La carte bois est produite par les champs de blé.</p>
+    <p class="texte-roche">La carte bois est produite par les carrières de roche.</p>
   </div>
   <div class="resources-container-center">
     <h2 class="titre-resources">Resources</h2>
@@ -48,16 +52,32 @@ export const createMedia = () => `
 `;
 
 export const animate = (section) => {
-    gsap.set(".titre-resources", {
-        autoAlpha: 0
-    });
-    gsap.set(".carte-bois", {
-        x: 0,
-        y: 0
-    });
+  gsap.set(".titre-resources", {
+    autoAlpha: 0
+  });
+  gsap.set(".texte-bois", {
+    autoAlpha: 0
+  });
+  gsap.set(".texte-mouton", {
+    autoAlpha: 0
+  });
+  gsap.set(".texte-brique", {
+    autoAlpha: 0
+  });
+  gsap.set(".texte-ble", {
+    autoAlpha: 0
+  });
+  gsap.set(".texte-roche", {
+    autoAlpha: 0
+  });
+  gsap.set(".carte-bois", {
+    x: 0,
+    y: 0
+  });
 
-    const t3 = gsap.timeline();
+  const t3 = gsap.timeline();
 
-    t3.to(".titre-resources", { autoAlpha: 1, duration: 1 })
-    t3.to(".carte-bois", { x: 900, y: -175, duration: 1.25 })
+  t3.to(".titre-resources", { autoAlpha: 1, duration: 1 })
+  t3.to(".carte-bois", { x: 900, y: -175, duration: 1.25 })
+  t3.to(".texte-bois", { autoAlpha: 1 })
 }
