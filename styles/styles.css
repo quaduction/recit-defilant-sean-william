@@ -1,3 +1,6 @@
+/* librairies */
+@import url("https://cdn.jsdelivr.net/gh/superwibr/facad3@latest/src/index.css"); /* Facad3 */
+
 @import url("commun.css");
 @import url("chapitres/ch-01.css");
 @import url("chapitres/ch-02.css");
@@ -8,6 +11,3 @@
 @import url("chapitres/ch-07.css");
 @import url("chapitres/ch-08.css");
 @import url("chapitres/ch-09.css");
-
-/* librairies */
-@import url("https://cdn.jsdelivr.net/gh/superwibr/facad3@latest/src/index.css") /* Facad3 */
