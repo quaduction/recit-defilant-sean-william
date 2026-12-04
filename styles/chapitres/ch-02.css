@@ -17,61 +17,8 @@
         justify-content: center;
     }
 
-    .board-tile {
-        display: grid;
-        place-items: center;
-
-        pointer-events: none;
-    }
-
-    .board-tile, .board-tile .hexagon {
-        --h: 110px;
-        --w: calc(cos(30deg) * var(--h));
-    }
-
-    .board-tile .hexagon {
-        clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); /* hexagone */
-    }
-
-    .number,
-    .resource {
-        --color: #00000000;
-        --z: 10px;
-    }
-
-    .resource {
-        display: grid;
-        place-items: center;
-
-        color: #283029;
-        /* font-size: 22px;
-        font-weight: 500; */
-    }
-
-    .resource img {
-        width: 50px;
-        height: auto;
-        object-fit: contain;
-    }
-
-    .number {
-        --w: 34px;
-        --h: 34px;
-        --color: #f3ead7;
-
-        display: grid;
-        place-items: center;
-
-        border-radius: 50%;
-
-        border: 1px solid rgba(35, 39, 32, .55);
-        color: #252923;
-
-        font: 600 15px/1 Georgia, serif;
-        box-shadow: 0 2px 4px #0002;
-    }
-
-    .number.red {
-        color: #a34b37;
-    }
+    /* correspond à l'action du plateau */
+    .info-panel:nth-child(1) { top: 15vh; }
+    .info-panel:nth-child(2) { top: 25vh; }
+    .info-panel:nth-child(3) { top: 35vh; }
 }
