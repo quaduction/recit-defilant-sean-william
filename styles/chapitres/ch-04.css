@@ -1,4 +1,80 @@
 /* Chapitre 4 : responsable, William */
 #batiments {
+    height: 300vh;
+    position: relative;
 
+    view-timeline-name: --pin-timeline;
+    view-timeline-axis: block;
+
+    .pinned-container {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        overflow: hidden;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        pointer-events: none;
+    }
+
+    height: 400vh; /* Taller to accommodate 4 distinct scroll phases */
+    position: relative;
+    view-timeline-name: --pin-timeline-ch4;
+    view-timeline-axis: block;
+
+    /* correspond à l'action du plateau */
+    .info-panel:nth-child(1) { top: 12vh; }
+    .info-panel:nth-child(2) { top: 24vh; }
+    .info-panel:nth-child(3) { top: 36vh; }
+    .info-panel:nth-child(4) { top: 48vh; }
+
+    /* transparence des planes */
+    .building.fcd3-plane {
+        --color: #00000000;
+    }
+
+    .pinned-container {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .resource img {
+        width: 30px;
+    }
+
+    /* --- Building Placeholders --- */
+    .building {
+        display: grid;
+        place-items: center;
+        pointer-events: none;
+        filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.35));
+    }
+
+    .building svg {
+        width: 32px;
+        height: 32px;
+        display: block;
+    }
+
+    .building.road svg {
+        width: 50px;
+        height: 14px;
+    }
+
+    .building.settlement svg {
+        width: 28px;
+        height: 28px;
+    }
+
+    .building.city svg {
+        width: 38px;
+        height: 38px;
+    }
 }
