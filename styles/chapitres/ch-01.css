@@ -98,8 +98,23 @@ body {
   left: 0;
 }
 
+#bouton-des {
+  padding: 12px 24px;
+  background: rgb(20 20 22 / 0.85);
+  color: #f4f4f5;
+  border: 1px solid #2c2c31;
+  border-radius: 12px;
+  font: inherit;
+  cursor: pointer;
+}
+
+#bouton-des:hover {
+  background: #2c2c31;
+}
+
 /* Mobile - Chapitres 1, 6 et 9 */
-@media (max-width: 600px), (max-height: 500px) and (pointer: coarse) {
+@media (max-width: 600px),
+(max-height: 500px) and (pointer: coarse) {
   #survol {
     height: auto;
   }
