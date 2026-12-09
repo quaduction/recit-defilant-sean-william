@@ -3,7 +3,7 @@
     height: 300vh;
     position: relative;
 
-    view-timeline-name: --pin-timeline;
+    view-timeline-name: --pin-timeline-ch4;
     view-timeline-axis: block;
 
     .pinned-container {
@@ -19,7 +19,7 @@
         pointer-events: none;
     }
 
-    height: 400vh; /* Taller to accommodate 4 distinct scroll phases */
+    height: 400vh; /* 4 écrans complets */
     position: relative;
     view-timeline-name: --pin-timeline-ch4;
     view-timeline-axis: block;
