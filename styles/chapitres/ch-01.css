@@ -11,10 +11,15 @@
   margin: 0;
   padding: 60px 25%;
   text-align: justify;
+  color: #252923;
 }
 
 #survol {
-  background: #fff28a;
+  height: auto;
+  background-color: #fff28a;
+  background-image: linear-gradient(#a93236, #ee873e, #fff28a);
+  background-size: 100% 100vh;
+  background-repeat: no-repeat;
 }
 
 body {
@@ -31,11 +36,37 @@ body {
   font-family: Georgia, serif;
   font-size: 8vw;
   color: #fff39a;
-  background: linear-gradient(#a93236, #ee873e, #fff28a);
 }
 
-.voleur {
+#voleur,
+#objectifs {
+  height: auto;
+  min-height: 100vh;
+}
+
+.voleur,
+.objectifs {
   position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 30px 0;
+  box-sizing: border-box;
+}
+
+.titre-voleur,
+.titre-objectifs {
+  font-size: 3vw;
+  margin: 0 0 24px 4%;
+}
+
+#recit #voleur p,
+#recit #objectifs p {
+  margin: 0 0 20px 4%;
+  font-size: clamp(18px, 1.4vw, 27px);
+  line-height: 1.4;
+  text-align: left;
 }
 
 .voleur svg {
@@ -43,7 +74,8 @@ body {
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
-  width: 150px;
+  width: 13vw;
+  height: 50vh;
 }
 
 .voleur svg path {
@@ -52,12 +84,22 @@ body {
   stroke-width: 2;
 }
 
-.objectifs {
-  position: relative;
+.objectifs .cartes {
+  left: 48%;
 }
 
-@media (max-width: 600px),
-(max-height: 500px) and (pointer: coarse) {
+#recit #objectifs .carte {
+  width: 13vw;
+  height: 40vh;
+}
+
+#recit #objectifs .carte img {
+  top: 0;
+  left: 0;
+}
+
+/* Mobile - Chapitres 1, 6 et 9 */
+@media (max-width: 600px), (max-height: 500px) and (pointer: coarse) {
   #survol {
     height: auto;
   }
@@ -79,6 +121,18 @@ body {
     min-height: 100vh;
     box-sizing: border-box;
     padding: 30px 20px 100px;
+  }
+
+  .voleur,
+  .objectifs {
+    min-height: 0;
+    padding: 0;
+  }
+
+  .titre-voleur,
+  .titre-objectifs {
+    font-size: 32px;
+    margin: 0 0 20px;
   }
 
   #recit #voleur p,
