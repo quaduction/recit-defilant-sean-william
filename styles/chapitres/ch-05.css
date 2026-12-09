@@ -1,57 +1,98 @@
 /* Chapitre 5 : responsable, William */
 #des {
-    height: 300vh;
+    height: 400vh; /* 4 écrans complets */
     position: relative;
-
-    view-timeline-name: --pin-timeline;
+    view-timeline-name: --pin-timeline-des;
     view-timeline-axis: block;
+
+    /* correspond à l'action des dés */
+    .info-panel:nth-child(1) { top: 12vh; }
+    .info-panel:nth-child(2) { top: 24vh; }
+    .info-panel:nth-child(3) { top: 36vh; }
+    .info-panel:nth-child(4) { top: 48vh; }
 
     .pinned-container {
         position: sticky;
         top: 0;
         height: 100vh;
         overflow: hidden;
-
         display: flex;
         align-items: center;
         justify-content: center;
     }
 
+    /* graphique à barres */
+    .bar-graph {
+        position: absolute;
+        bottom: 15vh;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        align-items: flex-end;
+        gap: 6px;
+        height: 180px;
+        width: 90%;
+        max-width: 500px;
+        z-index: 0;
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .bar {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        height: 100%;
+        justify-content: flex-end;
+        transform-origin: bottom center;
+    }
+
+    .bar span {
+        font-family: Georgia, serif;
+        font-size: 0.85rem;
+        color: white;
+        margin-bottom: 6px;
+        font-weight: 600;
+    }
+
+    .bar .fill {
+        width: 100%;
+        background: #6366f1;
+        height: 0%;
+    }
+
+    /* conteneurs de dés */
     .dice-container {
         display: flex;
         flex-flow: row wrap;
+        gap: 20px;
+        z-index: 1;
     }
 
     .die-wrapper {
-        width: clamp(140px, 20vw, 220px);
-        height: clamp(140px, 20vw, 220px);
+        width: clamp(120px, 18vw, 180px);
+        height: clamp(120px, 18vw, 180px);
         position: relative;
-
         display: flex;
         align-items: center;
         justify-content: center;
-
-        z-index: 1;
     }
 
     .die-face {
         background: linear-gradient(135deg, #6366f1, #4f46e5);
-
-        /* bevel */
         box-shadow:
             inset 0 1px 0 rgba(255,255,255,0.15),
             inset 0 -1px 0 rgba(0,0,0,0.1),
             0 0 0 1px rgba(255,255,255,0.05);
-
-        /* numéros centrés */
         display: flex;
         align-items: center;
         justify-content: center;
-
-        font-size: 400%;
+        font-size: 300%;
         font-weight: 800;
-
         color: rgba(255, 255, 255, 0.95);
         text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        width: 100px;
+        height: 100px;
     }
 }

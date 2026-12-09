@@ -1,6 +1,25 @@
 // Chapitre 5 : responsable, William
 export const createMedia = () => `
+  <div class="info-panel left">Les dés produisent des sommes allant de 2 à 12.</div>
+  <div class="info-panel right">Les chiffres autour de 7 sont statistiquement plus probables.</div>
+  <div class="info-panel left">Cela rend certaines tuiles plus précieuses que d'autres.</div>
+  <div class="info-panel right">Le 7 est le résultat le plus fréquent, mais il active le voleur au lieu de distribuer des ressources.</div>
+  
   <div class="pinned-container">
+    <div class="bar-graph">
+      <div class="bar" data-val="2"><span>2</span><div class="fill" data-height="16%"></div></div>
+      <div class="bar" data-val="3"><span>3</span><div class="fill" data-height="33%"></div></div>
+      <div class="bar" data-val="4"><span>4</span><div class="fill" data-height="50%"></div></div>
+      <div class="bar" data-val="5"><span>5</span><div class="fill" data-height="66%"></div></div>
+      <div class="bar" data-val="6"><span>6</span><div class="fill" data-height="83%"></div></div>
+      <div class="bar" data-val="7"><span>7</span><div class="fill" data-height="100%"></div></div>
+      <div class="bar" data-val="8"><span>8</span><div class="fill" data-height="83%"></div></div>
+      <div class="bar" data-val="9"><span>9</span><div class="fill" data-height="66%"></div></div>
+      <div class="bar" data-val="10"><span>10</span><div class="fill" data-height="50%"></div></div>
+      <div class="bar" data-val="11"><span>11</span><div class="fill" data-height="33%"></div></div>
+      <div class="bar" data-val="12"><span>12</span><div class="fill" data-height="16%"></div></div>
+    </div>
+
     <div class="dice-container">
       <div class="die-wrapper">
         <div id="die1-viewport" class="fcd3-viewport" style="--cam-rx:-10deg; --cam-ry:20deg;">
@@ -35,139 +54,72 @@ export const createMedia = () => `
         </div>
       </div>
     </div>
-    <div class="bar-graph"></div>
   </div>
 `;
 
 export const animate = (section) => {
+    const rotor1 = section.querySelector("#rotor1");
+    const rotor2 = section.querySelector("#rotor2");
+    const panels = Array.from(section.querySelectorAll(".info-panel"));
+    const barFills = Array.from(section.querySelectorAll(".bar .fill"));
 
-    const TOTAL_ROLLS = 100;
-    const rolls = [];
+    // états initiaux
+    gsap.set(panels, { opacity: 0, y: 30 });
+    gsap.set(barFills, { height: "0%" });
+    gsap.set(".bar-graph", { opacity: 0 });
 
-    const distribution = {
-        2: 3,
-        3: 6,
-        4: 8,
-        5: 11,
-        6: 14,
-        7: 17,
-        8: 14,
-        9: 11,
-        10: 8,
-        11: 5,
-        12: 3
-    };
+    // commencer sur des snake eyes
+    gsap.set(rotor1, { "--rx": 0, "--ry": 0, "--rz": 0 });
+    gsap.set(rotor2, { "--rx": 0, "--ry": 0, "--rz": 0 });
 
-    // Générer des jets dans la forme de la distribution
-    for (let sum = 2; sum <= 12; sum++) {
-        for (let i = 0; i < distribution[sum]; i++) {
-            // Combinaisons qui atteignent la somme
-            const combinations = [];
-            for (let d1 = 1; d1 <= 6; d1++) {
-                const d2 = sum - d1;
-                if (d2 >= 1 && d2 <= 6) {
-                    combinations.push([d1, d2]);
-                }
-            }
-            const combo = combinations[Math.floor(Math.random() * combinations.length)];
-            rolls.push({ d1: combo[0], d2: combo[1], sum: sum });
-        }
-    }
-
-    // Mélanger l'ordre des jets
-    for (let i = rolls.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [rolls[i], rolls[j]] = [rolls[j], rolls[i]];
-    }
-
-    const faceRotations = {
-        1: { rx: 0, ry: 0, rz: 0 },
-        2: { rx: 0, ry: 180, rz: 0 },
-        3: { rx: 0, ry: -90, rz: 0 },
-        4: { rx: 0, ry: 90, rz: 0 },
-        5: { rx: -90, ry: 0, rz: 0 },
-        6: { rx: 90, ry: 0, rz: 0 }
-    };
-
-    // État
-    let currentRollIndex = 0;
-    let completedRolls = 0;
-    let isAnimating = false;
-
-    // Fonction d'animation des dés
-    function rollDice(d1, d2, callback) {
-        if (isAnimating) return;
-        isAnimating = true;
-
-        const rotor1 = document.getElementById("rotor1");
-        const rotor2 = document.getElementById("rotor2");
-
-        const tumble = () => (Math.random() > 0.5 ? 1 : -1) * (1 + Math.floor(Math.random() * 3)) * 360;
-
-        const roll = (rotor, target) => gsap.to(rotor, {
-            duration: 1.2,
-            "--rx": tumble() + target.rx,
-            "--ry": tumble() + target.ry,
-            "--rz": tumble() + target.rz,
-            ease: "power2.out",
-            onComplete: () => {
-                // Normaliser la rotation en snap
-                gsap.to(rotor, {
-                    duration: 0.01,
-                    "--rx": target.rx,
-                    "--ry": target.ry,
-                    "--rz": target.rz
-                });
-            }
-        });
-
-        roll(rotor1, faceRotations[d1])
-        roll(rotor2, faceRotations[d2])
-
-        setTimeout(() => {
-            isAnimating = false;
-            if (callback) callback();
-        }, 1200);
-    }
-
-    // Enlever le dernier jet du graphique
-    function removeLastRoll() {
-        if (completedRolls <= 0) return;
-
-        // TODO pour le graphique à barre plus tard
-    }
-
-
-    function executeRoll(index) {
-        if (index >= rolls.length || index < completedRolls) return;
-
-        const roll = rolls[index];
-
-        rollDice(roll.d1, roll.d2, () => {
-            completedRolls = index + 1;
-        });
-    }
-
-    // TODO timing de l'animation
-    // Scroll trigger
-    ScrollTrigger.create({
-        trigger: "#des",
-        start: "top top",
-        end: "bottom bottom",
-        onUpdate: (self) => {
-            if (isAnimating) return;
-
-            const progress = self.progress;
-            const targetRoll = Math.floor(progress * rolls.length);
-
-            // Avançant
-            if (targetRoll > completedRolls && targetRoll <= rolls.length) {
-                executeRoll(completedRolls);
-            }
-            // Reculant
-            else if (targetRoll < completedRolls) {
-                removeLastRoll();
-            }
+    const timeline = gsap.timeline({
+        scrollTrigger: {
+            trigger: '#des',
+            start: 'top top',
+            end: 'bottom bottom',
+            scrub: 1.2
         }
     });
-}
+
+    timeline
+        // minimums & maximums
+        .to(panels[0], { opacity: 1, y: 0, duration: 0.6 })
+        // Tumble to 6 and 6 (Sum 12) - adding 720deg for a full tumble effect
+        .to(rotor1, { "--rx": 90 + 720, "--ry": 0 + 720, "--rz": 0 + 720, duration: 1.2, ease: "power2.inOut" }, "<0.2")
+        .to(rotor2, { "--rx": 90 + 720, "--ry": 0 + 720, "--rz": 0 + 720, duration: 1.2, ease: "power2.inOut" }, "<")
+        .to(panels[0], { opacity: 0, y: -20, duration: 0.5 }, "+=0.8")
+
+        // montrer la distribution normale
+        .to(panels[1], { opacity: 1, y: 0, duration: 0.6 })
+        .to(".bar-graph", { opacity: 1, duration: 0.5 }, "<")
+        .to(barFills, {
+            height: (i, target) => target.dataset.height,
+            duration: 0.8,
+            stagger: 0.03,
+            ease: "power2.out"
+        }, "<0.2")
+        // 3 + 4 (7)
+        .to(rotor1, { "--rx": 0 + 1440, "--ry": -90 + 1440, "--rz": 0 + 1440, duration: 1.2, ease: "power2.inOut" })
+        .to(rotor2, { "--rx": 0 + 1440, "--ry": 90 + 1440, "--rz": 0 + 1440, duration: 1.2, ease: "power2.inOut" }, "<")
+        // mettre en évidence la barre centrale (7)
+        .to(".bar-graph .bar[data-val='7'] .fill", { backgroundColor: "#ef4444", duration: 0.3 }, "<0.6")
+        .to(panels[1], { opacity: 0, y: -20, duration: 0.5 }, "+=0.8")
+
+        // tuiles précieuses (6 & 8)
+        .to(panels[2], { opacity: 1, y: 0, duration: 0.6 })
+        // mettre en évidence les barres 6 et 8
+        .to(".bar-graph .bar[data-val='6'] .fill, .bar-graph .bar[data-val='8'] .fill", { backgroundColor: "#f59e0b", duration: 0.4 })
+        // 1 + 5 (6)
+        .to(rotor1, { "--rx": 0 + 2160, "--ry": 0 + 2160, "--rz": 0 + 2160, duration: 1.2, ease: "power2.inOut" })
+        .to(rotor2, { "--rx": -90 + 2160, "--ry": 0 + 2160, "--rz": 0 + 2160, duration: 1.2, ease: "power2.inOut" }, "<")
+        .to(panels[2], { opacity: 0, y: -20, duration: 0.5 }, "+=0.8")
+
+        // le voleur
+        .to(panels[3], { opacity: 1, y: 0, duration: 0.6 })
+        // 2 + 5 (7)
+        .to(rotor1, { "--rx": 0 + 2880, "--ry": 180 + 2880, "--rz": 0 + 2880, duration: 1.2, ease: "power2.inOut" })
+        .to(rotor2, { "--rx": -90 + 2880, "--ry": 0 + 2880, "--rz": 0 + 2880, duration: 1.2, ease: "power2.inOut" }, "<")
+        // mettre la barre centrale 7 ENCORE PLUS en évidence
+        .to(".bar-graph .bar[data-val='7']", { scale: 1.15, duration: 0.4, yoyo: true, repeat: 1, transformOrigin: "bottom center" }, "<0.6")
+        .to(panels[3], { opacity: 0, y: -20, duration: 0.5 }, "+=0.8");
+};
