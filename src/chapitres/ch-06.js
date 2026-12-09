@@ -20,22 +20,29 @@ export const createMedia = () => `
 
 export const animate = (section) => {
 
-  const resultat = section.querySelector("#resultat-des");
-  async function lancerDes() {
-    const reponse = await fetch("https://pixeltable.net/api/roll?dice=2d6");
-    const lancer = await reponse.json();
-    console.log(lancer.total);
-    resultat.querySelector("strong").textContent = lancer.total;
-  }
+    const resultat = section.querySelector("#resultat-des");
+    async function lancerDes() {
+        try {
+            const reponse = await fetch("https://pixeltable.net/api/roll?dice=2d6");
+            const lancer = await reponse.json();
+            console.log(lancer.total);
+            resultat.querySelector("strong").textContent = lancer.total;
+        } catch {
+            const de1 = Math.floor(Math.random() * 6) + 1;
+            const de2 = Math.floor(Math.random() * 6) + 1;
+            console.log(de1 + de2);
+            resultat.querySelector("strong").textContent = de1 + de2;
+        }
+    }
 
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
 
-      lancerDes();
-      observer.unobserve(entry.target);
-    });
-  }, { rootMargin: "0px 0px 50% 0px" });
+            lancerDes();
+            observer.unobserve(entry.target);
+        });
+    }, { rootMargin: "0px 0px 50% 0px" });
 
-  observer.observe(resultat);
+    observer.observe(resultat);
 }
