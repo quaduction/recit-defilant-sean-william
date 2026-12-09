@@ -1,4 +1,99 @@
 /* Chapitre 6 : responsable, Felipe */
-#voleur {
+#voleur,
+#objectifs {
+  height: auto;
+  min-height: 100vh;
+}
 
+.voleur,
+.objectifs {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 30px 0;
+  box-sizing: border-box;
+}
+
+.titre-voleur,
+.titre-objectifs {
+  font-size: 3vw;
+  margin: 0 0 24px 4%;
+}
+
+#recit #voleur p,
+#recit #objectifs p {
+  margin: 0 0 20px 4%;
+  font-size: clamp(18px, 1.4vw, 27px);
+  line-height: 1.4;
+  text-align: left;
+}
+
+.voleur svg {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 13vw;
+  height: 50vh;
+}
+
+.voleur svg path {
+  fill: none;
+  stroke: black;
+  stroke-width: 2;
+}
+
+#bouton-des {
+  padding: 12px 24px;
+  background: rgb(20 20 22 / 0.85);
+  color: #f4f4f5;
+  border: 1px solid #2c2c31;
+  border-radius: 12px;
+  font: inherit;
+  cursor: pointer;
+}
+
+#bouton-des:hover {
+  background: #2c2c31;
+}
+
+@media (max-width: 600px), (max-height: 500px) {
+  #voleur,
+  #objectifs {
+    height: auto;
+    min-height: 100vh;
+    box-sizing: border-box;
+    padding: 30px 20px 100px;
+  }
+
+  .voleur,
+  .objectifs {
+    min-height: 0;
+    padding: 0;
+  }
+
+  .titre-voleur,
+  .titre-objectifs {
+    font-size: 32px;
+    margin: 0 0 20px;
+  }
+
+  #recit #voleur p,
+  #recit #objectifs p {
+    width: 100%;
+    margin: 0 0 20px;
+    font-size: 18px;
+    text-align: left;
+  }
+
+  .voleur svg {
+    position: static;
+    transform: none;
+    display: block;
+    width: 100px;
+    height: auto;
+    margin: 20px auto;
+  }
 }

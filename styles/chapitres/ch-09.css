@@ -1,4 +1,29 @@
 /* Chapitre 9 : responsable, Felipe */
-#objectifs {
+.objectifs .cartes {
+  left: 48%;
+}
 
+#recit #objectifs .carte {
+  width: 13vw;
+  height: 40vh;
+}
+
+#recit #objectifs .carte img {
+  top: 0;
+  left: 0;
+}
+
+@media (max-width: 600px), (max-height: 500px) {
+  .objectifs .cartes {
+    position: static;
+    transform: none;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 20px;
+  }
+
+  #recit #objectifs .carte {
+    width: 110px;
+    height: 160px;
+  }
 }
