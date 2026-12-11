@@ -63,6 +63,23 @@ export const animate = (section) => {
     const panels = Array.from(section.querySelectorAll(".info-panel"));
     const barFills = Array.from(section.querySelectorAll(".bar .fill"));
 
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        gsap.set(panels, { opacity: 1, y: 0 });
+        gsap.set(".bar-graph", { opacity: 1 });
+        gsap.set(barFills, {
+            height: (i, target) => target.dataset.height
+        });
+        gsap.set(rotor1, { "--rx": 0, "--ry": 180, "--rz": 0 });
+        gsap.set(rotor2, { "--rx": -90, "--ry": 0, "--rz": 0 });
+        gsap.set(section.querySelector(".bar[data-val='7'] .fill"), {
+            backgroundColor: "#ef4444"
+        });
+        gsap.set(section.querySelectorAll(".bar[data-val='6'] .fill, .bar[data-val='8'] .fill"), {
+            backgroundColor: "#f59e0b"
+        });
+        return;
+    }
+
     // états initiaux
     gsap.set(panels, { opacity: 0, y: 30 });
     gsap.set(barFills, { height: "0%" });

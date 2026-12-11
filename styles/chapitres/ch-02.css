@@ -51,3 +51,30 @@
         scale: 0.56;
     }
 }
+
+@media (prefers-reduced-motion: reduce) {
+    #plateau {
+        height: auto;
+        min-height: 100vh;
+        padding: 2rem 0;
+    }
+
+    #plateau .info-panel:nth-child(n) {
+        position: relative;
+        inset: auto;
+        top: auto;
+        width: min(90%, 40rem);
+        max-width: none;
+        margin: 1rem auto;
+        opacity: 1;
+        transform: none;
+        text-align: left;
+    }
+
+    #plateau .pinned-container {
+        position: relative;
+        height: min(80vh, 700px);
+        min-height: 360px;
+        overflow: visible;
+    }
+}

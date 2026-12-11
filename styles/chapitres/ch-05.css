@@ -128,3 +128,30 @@
         height: clamp(100px, 28vw, 120px);
     }
 }
+
+@media (prefers-reduced-motion: reduce) {
+    #des {
+        height: auto;
+        min-height: 100vh;
+        padding: 2rem 0;
+    }
+
+    #des .info-panel:nth-child(n) {
+        position: relative;
+        inset: auto;
+        top: auto;
+        width: min(90%, 40rem);
+        max-width: none;
+        margin: 1rem auto;
+        opacity: 1;
+        transform: none;
+        text-align: left;
+    }
+
+    #des .pinned-container {
+        position: relative;
+        height: min(80vh, 700px);
+        min-height: 420px;
+        overflow: visible;
+    }
+}

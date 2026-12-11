@@ -13,15 +13,7 @@ export const animate = (section) => {
     const { board, demoTile, flightTiles, resourceCards, numberTokens } = generateBoard(section);
     const panels = Array.from(section.querySelectorAll(".info-panel"));
 
-    // 1. rotation continue du plateau
-    gsap.to(board, {
-        "--rz": "+=360",
-        duration: 30,
-        repeat: -1,
-        ease: "none"
-    });
-
-    // 2. création des bâtiments (enfants directs de board pour meilleure transformation)
+    // création des bâtiments (enfants directs de board pour meilleure transformation)
     if (demoTile) {
         const baseX = demoTile.x;
         const baseY = demoTile.y;
@@ -52,6 +44,25 @@ export const animate = (section) => {
         board.appendChild(settlement);
         board.appendChild(city);
     }
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        gsap.set(flightTiles, { "--opacity": 1, "--z": "0px" });
+        gsap.set(resourceCards, { "--opacity": 1 });
+        gsap.set(numberTokens, { "--opacity": 1 });
+        gsap.set(section.querySelector(".building.road"), { "--opacity": 1, "--z": "8px" });
+        gsap.set(section.querySelector(".building.settlement"), { "--opacity": 0 });
+        gsap.set(section.querySelector(".building.city"), { "--opacity": 1, "--z": "12px" });
+        gsap.set(panels, { opacity: 1, y: 0 });
+        return;
+    }
+
+    // 1. rotation continue du plateau
+    gsap.to(board, {
+        "--rz": "+=360",
+        duration: 30,
+        repeat: -1,
+        ease: "none"
+    });
 
     // 3. états initiaux (avec vars de Facad3)
     gsap.set(flightTiles, { '--opacity': 0, '--z': '-200px' });

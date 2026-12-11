@@ -12,6 +12,21 @@ export const animate = (section) => {
     const { board, flightTiles, resourceCards, numberTokens } = generateBoard(section);
     const panels = Array.from(section.querySelectorAll(".info-panel"));
 
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        gsap.set(board, { "--rz": "0deg" });
+        gsap.set(flightTiles, {
+            "--x": "0px",
+            "--y": "0px",
+            "--z": "0px",
+            "--rz": "0deg",
+            "--opacity": 1
+        });
+        gsap.set(resourceCards, { "--opacity": 1 });
+        gsap.set(numberTokens, { "--opacity": 1 });
+        gsap.set(panels, { opacity: 1, y: 0 });
+        return;
+    }
+
     // État initial de l'animation fly-in
     flightTiles.forEach((tile) => {
         const scatterX = gsap.utils.random(-260, 260);
