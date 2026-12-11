@@ -13,7 +13,7 @@ export const animate = (section) => {
     const { board, demoTile, flightTiles, resourceCards, numberTokens } = generateBoard(section);
     const panels = Array.from(section.querySelectorAll(".info-panel"));
 
-    // 1. Continuous slow rotation of the entire board
+    // 1. rotation continue du plateau
     gsap.to(board, {
         "--rz": "+=360",
         duration: 30,
@@ -21,12 +21,12 @@ export const animate = (section) => {
         ease: "none"
     });
 
-    // 2. Create building placeholders as direct children of #board
+    // 2. création des bâtiments (enfants directs de board pour meilleure transformation)
     if (demoTile) {
         const baseX = demoTile.x;
         const baseY = demoTile.y;
 
-        // Road: Top-right edge midpoint
+        // route: côté en haut à droite
         const road = document.createElement("div");
         road.className = "fcd3-object fcd3-plane building road";
         road.innerHTML = `<svg viewBox="0 0 40 12"><rect x="0" y="0" width="40" height="12" fill="#8B5A2B" rx="2" stroke="#5C3A1E" stroke-width="1"/></svg>`;
@@ -34,14 +34,14 @@ export const animate = (section) => {
         road.style.setProperty("--y", `${baseY - 41}px`);
         road.style.setProperty("--rz", "30deg");
 
-        // Settlement: Top corner
+        // coin du haut: hameau (c'est un hameau en français?)
         const settlement = document.createElement("div");
         settlement.className = "fcd3-object fcd3-plane fcd3-billboard building settlement";
         settlement.innerHTML = `<svg viewBox="0 0 24 24"><path d="M12 3L2 12h3v8h6v-6h2v6h6v-8h3L12 3z" fill="#D4A373" stroke="#8B5A2B" stroke-width="1.5"/></svg>`;
         settlement.style.setProperty("--x", `${baseX}px`);
         settlement.style.setProperty("--y", `${baseY - 55}px`);
 
-        // City: Same corner, larger, stone-colored
+        // ville: wonky, plus grande et grise
         const city = document.createElement("div");
         city.className = "fcd3-object fcd3-plane fcd3-billboard building city";
         city.innerHTML = `<svg viewBox="0 0 24 24"><path d="M2 22V10l5-5 5 5v12H2zm7 0V12l5-5 5 5v10H9zm7 0V10l5-5v17h-5z" fill="#9CA3AF" stroke="#4B5563" stroke-width="1.5"/></svg>`;
@@ -53,12 +53,12 @@ export const animate = (section) => {
         board.appendChild(city);
     }
 
-    // 3. Initial States - Using custom properties only
+    // 3. états initiaux (avec vars de Facad3)
     gsap.set(flightTiles, { '--opacity': 0, '--z': '-200px' });
     gsap.set(resourceCards, { '--opacity': 0 });
     gsap.set(numberTokens, { '--opacity': 0 });
     
-    // Buildings start below final position, high in Z, and invisible
+    // bâtiments commençent cachés en dessous
     gsap.set(".building", { 
         "--y": "+=40px", 
         "--z": "60px", 
@@ -67,7 +67,7 @@ export const animate = (section) => {
     
     gsap.set(panels, { opacity: 0, y: 30 });
 
-    // 4. Scroll Timeline
+    // 4. scroll timeline
     const timeline = gsap.timeline({
         scrollTrigger: {
             trigger: '#batiments',
@@ -78,7 +78,7 @@ export const animate = (section) => {
     });
 
     timeline
-        // Phase 1: Board assembles
+        // Phase 1: plateau s'assemble (monter)
         .to(flightTiles, {
             "--opacity": 1,
             "--z": "0px",
@@ -90,7 +90,7 @@ export const animate = (section) => {
             duration: 0.6 
         }, "-=0.6")
 
-        // Phase 2: Road appears
+        // Phase 2: route apparaît
         .to(panels[0], { opacity: 1, y: 0, duration: 0.6 }, "+=0.3")
         .to(".building.road", { 
             "--y": "-=40px", 
@@ -101,7 +101,7 @@ export const animate = (section) => {
         }, "<")
         .to(panels[0], { opacity: 0, y: -20, duration: 0.5 }, "+=1.2")
 
-        // Phase 3: Settlement appears
+        // Phase 3: hameau apparaît
         .to(panels[1], { opacity: 1, y: 0, duration: 0.6 })
         .to(".building.settlement", { 
             "--y": "-=40px", 
@@ -112,7 +112,7 @@ export const animate = (section) => {
         }, "<")
         .to(panels[1], { opacity: 0, y: -20, duration: 0.5 }, "+=1.2")
 
-        // Phase 4: Resource collection trigger
+        // Phase 4: effet de collection de resource
         .to(panels[2], { opacity: 1, y: 0, duration: 0.6 })
         .call(() => {
             if (demoTile && demoTile.element) {
@@ -120,7 +120,7 @@ export const animate = (section) => {
                 const numberToken = demoTile.element.querySelector('.number');
                 
                 if (sourceCard) {
-                    // Clone the resource card and append to board (not tile) for absolute positioning
+                    // cloner la carte
                     const flyCard = sourceCard.cloneNode(true);
                     flyCard.className = "fcd3-object fcd3-plane fcd3-billboard resource fly-card";
                     flyCard.style.setProperty('--x', `${demoTile.x}px`);
@@ -129,7 +129,7 @@ export const animate = (section) => {
                     flyCard.style.setProperty('--opacity', '1');
                     board.appendChild(flyCard);
                     
-                    // Animate using custom properties
+                    // animation via Facad3
                     gsap.to(flyCard, {
                         "--y": `${demoTile.y - 55}px`,
                         "--z": "12px",
@@ -139,7 +139,7 @@ export const animate = (section) => {
                         onComplete: () => flyCard.remove()
                     });
                     
-                    // Pulse the number token using opacity (not scale)
+                    // mettre en évidence le nombre de la tuile
                     if (numberToken) {
                         gsap.to(numberToken, {
                             "--opacity": 0.5,
@@ -154,7 +154,7 @@ export const animate = (section) => {
         })
         .to(panels[2], { opacity: 0, y: -20, duration: 0.5 }, "+=1.0")
 
-        // Phase 5: Upgrade to City
+        // Phase 5: "Surclassement vers la ville" (upgrade)
         .to(panels[3], { opacity: 1, y: 0, duration: 0.6 })
         .to(".building.settlement", { 
             "--opacity": 0, 
