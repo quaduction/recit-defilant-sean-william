@@ -12,8 +12,11 @@
 }
 
 .container-resource-text {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+}
+
+.container-resource-text > * {
+  grid-area: 1 / 1;
 }
 
 .container-resource-cartes{
