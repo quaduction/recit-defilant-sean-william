@@ -13,24 +13,14 @@ export const createMedia = () => `
     <div class="echanges-container-bottom">
       <div class="echanges-container-left">
         <img src="./assets/images/person.svg" alt="joueur" class="personne">
-        <div class="carte">
-          <div class="carte-interieur">
-            <img class="dos" src="./assets/images/cardunknown.svg" alt="Dos de la carte">
-            <img class="carte-echange-brique" src="./assets/images/cardbrick.svg" alt="Carte bois">
-          </div>
-        </div>
+        <img class="carte-echange-brique" src="./assets/images/cardbrick.svg" alt="Carte bois">
       </div>
       <div class="echanges-container-center">
         <img src="./assets/images/bank.svg" alt="banque" class="bank">
       </div>
       <div class="echanges-container-right">
         <img src="./assets/images/person.svg" alt="joueur" class="personne">
-        <div class="carte">
-          <div class="carte-interieur">
-            <img class="dos" src="./assets/images/cardunknown.svg" alt="Dos de la carte">
-            <img class="carte-echange-sheep" src="./assets/images/cardsheep.svg" alt="Carte bois">
-          </div>
-        </div>
+        <img class="carte-echange-sheep" src="./assets/images/cardsheep.svg" alt="Carte bois">
       </div>
     </div>
   </div>
@@ -46,18 +36,13 @@ export const animate = (section) => {
     y: 0
   });
 
-  const t8 = gsap.timeline(
-    // {
-    //   scrollTrigger: {
-    //     trigger: ".echanges",
-    //     start: "top",
-    //     end: "+=300%",
-    //     scrub: true,
-    //     pin: true
-    //   },
-    // }
-  );
 
-  t8.to(".carte-echange-brique", { x: -200, y: 0, duration: 1 })
-  t8.to(".carte-echange-sheep", { x: 200, y: 0, duration: 1 })
+  const trigger_echange = document.querySelector('#echanges .echanges-container-bottom');
+
+  const t8 = gsap.timeline({ paused: true });
+  t8.to(".carte-echange-brique", { x: 250, y: 0, duration: 1 })
+    .to(".carte-echange-sheep", { x: -250, y: 0, duration: 1 }, "<");
+
+  trigger_echange.addEventListener("mouseenter", () => t8.play());
+  trigger_echange.addEventListener("mouseleave", () => t8.reverse());
 }
