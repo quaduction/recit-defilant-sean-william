@@ -111,6 +111,61 @@ section {
   color: #ff2b47;
 }
 
+.chapitres-nav-toggle {
+  display: none;
+}
+
+@media (max-width: 760px), (max-height: 560px) {
+  .chapitres-nav {
+    padding: 0;
+  }
+
+  .chapitres-nav-toggle {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    padding: 0;
+    color: inherit;
+    background: rgb(20 20 22 / 0.95);
+    border: 1px solid #2c2c31;
+    border-radius: 50%;
+    font: inherit;
+    font-size: 1.35rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .chapitres-nav ol {
+    max-height: 70vh;
+    max-height: min(70vh, 24rem);
+    margin: 0;
+    padding: 3.5rem 1.5rem 1rem 2.5rem;
+    overflow-y: auto;
+  }
+
+  .chapitres-nav.is-collapsed {
+    border-radius: 50%;
+  }
+
+  .chapitres-nav.is-collapsed ol {
+    display: none;
+  }
+
+  .chapitres-nav:not(.is-collapsed) {
+    border-radius: 12px;
+  }
+
+  .chapitres-nav:not(.is-collapsed) .chapitres-nav-toggle {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    width: 2rem;
+    height: 2rem;
+    font-size: 1.25rem;
+  }
+}
+
 /* Barre de progression */
 .progression {
   position: fixed;

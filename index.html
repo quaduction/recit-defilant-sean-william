@@ -21,11 +21,23 @@
     <div class="progression" :style="{ transform: 'scaleX(' + progress + ')' }"></div>
   </div>
 
-  <nav id="navigation" class="chapitres-nav" v-cloak><ol>
-    <li v-for="(chapter, index) in chapters" :key="index">
-      <a :href="'#' + chapter.id" @click.prevent="goTo(chapter.id)" :class="{ actif: activeChapterIndex == index}">{{chapter.id}}</a>
-    </li>
-  </ol></nav>
+  <nav id="navigation" aria-label="Navigation des chapitres" v-cloak>
+    <div class="chapitres-nav" :class="{ 'is-collapsed': isCollapsed }">
+      <button
+        class="chapitres-nav-toggle"
+        type="button"
+        aria-controls="liste-chapitres"
+        :aria-expanded="!isCollapsed"
+        :aria-label="isCollapsed ? 'Afficher les chapitres' : 'Masquer les chapitres'"
+        @click="toggleNavigation"
+      >{{ isCollapsed ? "☰" : "×" }}</button>
+      <ol id="liste-chapitres">
+        <li v-for="(chapter, index) in chapters" :key="index">
+          <a :href="'#' + chapter.id" @click.prevent="goTo(chapter.id)" :class="{ actif: activeChapterIndex == index}">{{chapter.id}}</a>
+        </li>
+      </ol>
+    </div>
+  </nav>
 
   <main id="recit"></main>
   

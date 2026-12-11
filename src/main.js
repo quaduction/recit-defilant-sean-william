@@ -46,7 +46,7 @@ const init = async () => {
         (chapterModules[index]?.animate ?? function () { })(section, chapter);
     });
 
-    const sections = Array.from(recit.querySelectorAll(":scope > section"));
+    const sections = Array.from(recit.querySelectorAll(":scope section"));
     window.nav = createProgressBar();
     createTeamPanel();
     createNavigation(sections);

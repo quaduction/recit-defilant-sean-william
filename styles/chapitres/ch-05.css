@@ -96,3 +96,35 @@
         height: 100px;
     }
 }
+
+@media (max-width: 600px) and (orientation: portrait) {
+    #des .info-panel {
+        left: 1rem;
+        right: 1rem;
+        width: calc(100vw - 2rem);
+        max-width: none;
+        box-sizing: border-box;
+        padding: 0.75rem 1rem;
+        font-size: 0.95rem;
+        line-height: 1.35;
+    }
+
+    #des .bar-graph {
+        bottom: 8vh;
+        height: min(20vh, 150px);
+        width: calc(100% - 2rem);
+        gap: 3px;
+    }
+
+    #des .dice-container {
+        position: absolute;
+        top: 23vh;
+        gap: 4vw;
+        flex-flow: row nowrap;
+    }
+
+    #des .die-wrapper {
+        width: clamp(100px, 28vw, 120px);
+        height: clamp(100px, 28vw, 120px);
+    }
+}
