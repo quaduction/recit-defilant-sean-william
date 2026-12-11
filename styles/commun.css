@@ -23,7 +23,15 @@ section {
     rgba(48, 76, 201, 1) 0%,
     rgba(0, 14, 77, 1) 100%
   );
+  width: 100%;
   height: 100vh;
+}
+
+#recit {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
 }
 
 /* Cartes */
