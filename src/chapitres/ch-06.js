@@ -50,7 +50,9 @@ export const animate = (section) => {
   const resultat = section.querySelector("#resultat-des");
   async function lancerDes() {
     try {
-      const reponse = await fetch("https://pixeltable.net/api/roll?dice=2d6");
+      const reponse = await fetch("https://pixeltable.net/api/roll?dice=2d6", {
+        signal: AbortSignal.timeout(1000)
+      });
       const lancer = await reponse.json();
       console.log(lancer.total);
       resultat.textContent = "Résultat du lancer : " + lancer.total;
