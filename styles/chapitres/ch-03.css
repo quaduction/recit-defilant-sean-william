@@ -3,28 +3,20 @@
     width: 100%;
     min-width: 15rem;
     height: 100vh;
-    padding: 0 10rem;
+    margin: 0 10rem;
 
     display: flex;
     flex-direction: row;
-    justify-content: center;
+    justify-content: space-around;
     align-items: center;
 }
 
-.resources-container-center {
+.container-resource-text {
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    align-items: center;
 }
 
-.resources-container-right, .resources-container-left {
+.container-resource-cartes{
     display: flex;
     flex-direction: row;
-    justify-content: center;
-    align-items: center;
-}
-
-#recit .carte {
-    width: 7rem;
 }
