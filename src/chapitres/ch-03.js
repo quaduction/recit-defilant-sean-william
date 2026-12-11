@@ -92,6 +92,7 @@ export const animate = (section) => {
             autoAlpha: 0
         });
 
+        // Trigger pour pauser et jouer la timeline à cause du CSS hover sur les cartes qui entre en conflit avec GSAP
         const trigger_ble = document.querySelector('.carte-ble');
         const trigger_roche = document.querySelector('.carte-roche');
         const trigger_brique = document.querySelector('.carte-brique');

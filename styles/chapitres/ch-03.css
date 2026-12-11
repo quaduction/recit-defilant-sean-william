@@ -11,12 +11,13 @@
     align-items: center;
 }
 
+/* Superposer le texte des cartes: grid de 1 avec tous les enfants */
 .container-resource-text {
     display: grid;
 }
 
 .container-resource-text > * {
-  grid-area: 1 / 1;
+    grid-area: 1 / 1;
 }
 
 .container-resource-cartes{

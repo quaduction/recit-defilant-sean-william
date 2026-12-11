@@ -37,23 +37,17 @@ export const animate = (section) => {
   });
 
 
-  const trigger_echange = document.querySelector('#echanges .echanges-container-bottom');
-
   const t8 = gsap.timeline({
-    paused: true,
 
     scrollTrigger: {
       trigger: "#echanges",
       start: "top top",
       end: "+=300%",
       scrub: true,
-      pin: true
+      pin: true // Besoin de 300vh bottom-margin pour la section au complet
     },
-
   });
-  t8.to(".carte-echange-brique", { x: 250, y: 0, duration: 1 })
-    .to(".carte-echange-sheep", { x: -250, y: 0, duration: 1 }, "<");
 
-  trigger_echange.addEventListener("mouseenter", () => t8.play());
-  trigger_echange.addEventListener("mouseleave", () => t8.reverse());
+  t8.to(".carte-echange-brique", { x: 250, y: 0, duration: 1 })
+    .to(".carte-echange-sheep", { x: -250, y: 0, duration: 1 }, "<"); // < pour Jouer en même temps
 }
