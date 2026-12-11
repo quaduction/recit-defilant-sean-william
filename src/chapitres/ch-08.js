@@ -25,8 +25,10 @@ export const createMedia = () => `
     </div>
   </div>
 `;
+const mm = gsap.matchMedia();
 
 export const animate = (section) => {
+  mm.add("(prefers-reduced-motion: no-preference)", () => {
   gsap.set(".carte-echange-brique", {
     x: 0,
     y: 0
@@ -50,4 +52,5 @@ export const animate = (section) => {
 
   t8.to(".carte-echange-brique", { x: 250, y: 0, duration: 1 })
     .to(".carte-echange-sheep", { x: -250, y: 0, duration: 1 }, "<"); // < pour Jouer en même temps
+  })
 }
