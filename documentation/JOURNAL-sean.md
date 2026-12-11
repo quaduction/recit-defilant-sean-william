@@ -42,3 +42,9 @@ Bloc 1
     Finir d'animer et polir les chapitres.
 5. Si j'ai utilisé l'IA comme source pour un média : qu'est-ce que j'ai préparé moi-même, et qu'est-ce que ça m'a appris?
     Je n'ai pas utilisé l'IA.
+
+## QA croisée (QA que j'ai fait du récit d'une autre équipe)
+
+- Dépôt testé (Dépot GitHub du récit de l'autre équipe) : https://github.com/Fatlys/recit-defilant-MohamedSadki-AdamBenFradj
+- Récit testé (Site web live du récit de l'autre équipe) : https://fatlys.github.io/recit-defilant-MohamedSadki-AdamBenFradj/
+- Mon rapport de tests croisés : https://github.com/Fatlys/recit-defilant-MohamedSadki-AdamBenFradj/issues/26
