@@ -22,21 +22,43 @@ export const createMedia = () => `
 
 export const animate = (section) => {
 
-    const resultat = section.querySelector("#resultat-des");
-    async function lancerDes() {
-        try {
-            const reponse = await fetch("https://pixeltable.net/api/roll?dice=2d6");
-            const lancer = await reponse.json();
-            console.log(lancer.total);
-            resultat.textContent = "Résultat du lancer : " + lancer.total;
-        } catch {
-            const de1 = Math.floor(Math.random() * 6) + 1;
-            const de2 = Math.floor(Math.random() * 6) + 1;
-            console.log(de1 + de2);
-            resultat.textContent = "Résultat du lancer : " + (de1 + de2);
-        }
-    }
 
-    const bouton = section.querySelector("#bouton-des");
-    bouton.addEventListener("click", lancerDes);
-}
+  gsap.from(".texte-voleur", {
+    opacity: 0,
+    y: 50,
+    duration: 1,
+    scrollTrigger: {
+      trigger: ".texte-voleur",
+      start: "top bottom",
+      once: true,
+    },
+  });
+
+  gsap.from(".voleur svg path", {
+    drawSVG: 0,
+    duration: 2,
+    scrollTrigger: {
+      trigger: ".voleur",
+      start: "top bottom",
+      once: true,
+    },
+  });
+
+  const resultat = section.querySelector("#resultat-des");
+  async function lancerDes() {
+    try {
+      const reponse = await fetch("https://pixeltable.net/api/roll?dice=2d6");
+      const lancer = await reponse.json();
+      console.log(lancer.total);
+      resultat.textContent = "Résultat du lancer : " + lancer.total;
+    } catch {
+      const de1 = Math.floor(Math.random() * 6) + 1;
+      const de2 = Math.floor(Math.random() * 6) + 1;
+      console.log(de1 + de2);
+      resultat.textContent = "Résultat du lancer : " + (de1 + de2);
+    }
+  }
+
+  const bouton = section.querySelector("#bouton-des");
+  bouton.addEventListener("click", lancerDes);
+};

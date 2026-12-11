@@ -25,36 +25,4 @@ export const animate = (section) => {
             once: true
         }
     });
-
-    gsap.from(".texte-voleur", {
-        opacity: 0,
-        y: 50,
-        duration: 1,
-        scrollTrigger: {
-            trigger: ".texte-voleur",
-            start: "top bottom",
-            once: true
-        }
-    });
-
-    gsap.from(".texte-objectif", {
-        opacity: 0,
-        y: 50,
-        duration: 1,
-        scrollTrigger: {
-            trigger: ".texte-objectif",
-            start: "top bottom",
-            once: true
-        }
-    });
-
-    gsap.from(".voleur svg path", {
-        drawSVG: 0,
-        duration: 2,
-        scrollTrigger: {
-            trigger: ".voleur",
-            start: "top bottom",
-            once: true
-        }
-    });
 };

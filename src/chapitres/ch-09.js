@@ -28,3 +28,16 @@ export const createMedia = () => `
       carte s’il joue plus de chevaliers que vous. </p>
   </div>
 `;
+
+export const animate = (section) => {
+  gsap.from(".texte-objectif", {
+    opacity: 0,
+    y: 50,
+    duration: 1,
+    scrollTrigger: {
+      trigger: ".texte-objectif",
+      start: "top bottom",
+      once: true,
+    },
+  });
+};
