@@ -21,27 +21,30 @@ export const createMedia = () => `
 `;
 
 export const animate = (section) => {
+  const mm = gsap.matchMedia();
 
+  mm.add("(prefers-reduced-motion: no-preference)", () => {
+    // Toutes les animations GSAP du chapitre, ici
+    gsap.from(".texte-voleur", {
+      opacity: 0,
+      y: 50,
+      duration: 1,
+      scrollTrigger: {
+        trigger: ".texte-voleur",
+        start: "top bottom",
+        once: true,
+      },
+    });
 
-  gsap.from(".texte-voleur", {
-    opacity: 0,
-    y: 50,
-    duration: 1,
-    scrollTrigger: {
-      trigger: ".texte-voleur",
-      start: "top bottom",
-      once: true,
-    },
-  });
-
-  gsap.from(".voleur svg path", {
-    drawSVG: 0,
-    duration: 2,
-    scrollTrigger: {
-      trigger: ".voleur",
-      start: "top bottom",
-      once: true,
-    },
+    gsap.from(".voleur svg path", {
+      drawSVG: 0,
+      duration: 2,
+      scrollTrigger: {
+        trigger: ".voleur",
+        start: "top bottom",
+        once: true,
+      },
+    });
   });
 
   const resultat = section.querySelector("#resultat-des");

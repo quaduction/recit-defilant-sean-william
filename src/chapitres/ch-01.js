@@ -7,22 +7,27 @@ export const createMedia = () => `
 `;
 
 export const animate = (section) => {
+  const mm = gsap.matchMedia();
+
+  mm.add("(prefers-reduced-motion: no-preference)", () => {
+    // Toutes les animations GSAP du chapitre, ici
     gsap.set(".titre-survol", {
-        autoAlpha: 0
+      autoAlpha: 0,
     });
 
     const tl = gsap.timeline();
 
-    tl.to(".titre-survol", { autoAlpha: 1, duration: 3.5 })
+    tl.to(".titre-survol", { autoAlpha: 1, duration: 3.5 });
 
     gsap.from(".texte-survol", {
-        opacity: 0,
-        y: 50,
-        duration: 1,
-        scrollTrigger: {
-            trigger: ".texte-survol",
-            start: "top bottom",
-            once: true
-        }
+      opacity: 0,
+      y: 50,
+      duration: 1,
+      scrollTrigger: {
+        trigger: ".texte-survol",
+        start: "top bottom",
+        once: true,
+      },
     });
+  });
 };
