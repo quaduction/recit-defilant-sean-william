@@ -39,7 +39,18 @@ export const animate = (section) => {
 
   const trigger_echange = document.querySelector('#echanges .echanges-container-bottom');
 
-  const t8 = gsap.timeline({ paused: true });
+  const t8 = gsap.timeline({
+    paused: true,
+
+    scrollTrigger: {
+      trigger: "#echanges",
+      start: "top top",
+      end: "+=300%",
+      scrub: true,
+      pin: true
+    },
+
+  });
   t8.to(".carte-echange-brique", { x: 250, y: 0, duration: 1 })
     .to(".carte-echange-sheep", { x: -250, y: 0, duration: 1 }, "<");
 
