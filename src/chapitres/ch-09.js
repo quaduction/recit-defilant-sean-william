@@ -30,14 +30,19 @@ export const createMedia = () => `
 `;
 
 export const animate = (section) => {
-  gsap.from(".texte-objectif", {
-    opacity: 0,
-    y: 50,
-    duration: 1,
-    scrollTrigger: {
-      trigger: ".texte-objectif",
-      start: "top bottom",
-      once: true,
-    },
+  const mm = gsap.matchMedia();
+
+  mm.add("(prefers-reduced-motion: no-preference)", () => {
+    // Toutes les animations GSAP du chapitre, ici
+    gsap.from(".texte-objectif", {
+      opacity: 0,
+      y: 50,
+      duration: 1,
+      scrollTrigger: {
+        trigger: ".texte-objectif",
+        start: "top bottom",
+        once: true,
+      },
+    });
   });
 };
