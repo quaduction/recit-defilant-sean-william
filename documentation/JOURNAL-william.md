@@ -42,3 +42,9 @@ bloc 4
     Aligner le style du navigateur de chapitre avec le reste du contenu
 5. Si j'ai utilisé l'IA comme source pour un média : qu'est-ce que j'ai préparé moi-même, et qu'est-ce que ça m'a appris?
     J'ai utilisé Qwen (3.7) pour la génération des svg placeholder pour les bâtiments, pour voir à quel niveau ils se trouvent. Des symboles simples et reconnaîsables sont facilement créés mais un concept plus niché comme le jeton de ville de Catane est un peu n'importe quoi.
+
+## QA croisée (QA que j'ai fait du récit d'une autre équipe)
+
+- Dépôt testé (Dépot GitHub du récit de l'autre équipe) : https://github.com/mar-iamm/recit-defilant_mariam_iryna
+- Récit testé (Site web live du récit de l'autre équipe) : https://mar-iamm.github.io/recit-defilant_mariam_iryna/
+- Mon rapport de tests croisés : https://github.com/mar-iamm/recit-defilant_mariam_iryna/issues/15
