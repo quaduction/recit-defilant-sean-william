@@ -29,3 +29,16 @@ bloc 3
     Compléter le plateau de jeu et l'utiliser aussi pour le chapitre de batiments
 5. Si j'ai utilisé l'IA comme source pour un média : qu'est-ce que j'ai préparé moi-même, et qu'est-ce que ça m'a appris?
     Je n'ai pas utilisé d'IA
+
+bloc 4
+1. Qu'est-ce que j'ai accompli depuis le dernier bloc? (Vous pouvez faire référence à vos commits.)
+    Le reste du contenu des chapitres (cartes infos, nouvelles animations, diagramme), navigateur de chapitres.
+2. Quelle a été ma principale difficulté et comment je l'ai surmontée?
+    Les maths de projection 3d sont pénibles
+3. Qu'est-ce que j'ai appris que je ne savais pas avant?
+    Certaines propriétés font un reset sur le contexte de transformation.
+    Utiliser des attributs data pour animer plusieurs éléments avec gsap
+4. Quelle est ma prochaine étape concrète?
+    Aligner le style du navigateur de chapitre avec le reste du contenu
+5. Si j'ai utilisé l'IA comme source pour un média : qu'est-ce que j'ai préparé moi-même, et qu'est-ce que ça m'a appris?
+    J'ai utilisé Qwen (3.7) pour la génération des svg placeholder pour les bâtiments, pour voir à quel niveau ils se trouvent. Des symboles simples et reconnaîsables sont facilement créés mais un concept plus niché comme le jeton de ville de Catane est un peu n'importe quoi.
