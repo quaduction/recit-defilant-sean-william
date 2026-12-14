@@ -12,15 +12,20 @@
 }
 
 /* Superposer le texte des cartes: grid de 1 avec tous les enfants */
-.container-resource-text {
+.container-resource-text, .container-resource-cartes {
     display: grid;
 }
 
-.container-resource-text > * {
+.container-resource-text > *, .container-resource-cartes > * {
     grid-area: 1 / 1;
+}
+
+.container-resource-text {
+    width: 50vw;
 }
 
 .container-resource-cartes{
     display: flex;
     flex-direction: row;
+    width: 50vw;
 }

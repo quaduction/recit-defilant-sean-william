@@ -57,23 +57,23 @@ export const animate = (section) => {
     mm.add("(prefers-reduced-motion: no-preference)", () => {
 
         gsap.set(".container-carte-ble", {
-            x: -225,
+            x: -125,
             y: 25
         });
         gsap.set(".container-carte-mouton", {
-            x: -175,
+            x: -95,
             y: 0
         });
         gsap.set(".container-carte-roche", {
-            x: -295,
+            x: -175,
             y: 55
         });
         gsap.set(".container-carte-brique", {
-            x: -345,
+            x: -225,
             y: 90
         });
         gsap.set(".container-carte-bois", {
-            x: -115,
+            x: -55,
             y: -10
         });
         gsap.set(".texte-bois", {
@@ -100,35 +100,35 @@ export const animate = (section) => {
         const trigger_bois = document.querySelector('.carte-bois');
 
         const t3_ble = gsap.timeline({ paused: true });
-        t3_ble.to(".carte-ble", { x: 450, y: -195, duration: 2 })
+        t3_ble.to(".carte-ble", { x: 350, y: -60, duration: 2 })
             .to(".texte-ble", { autoAlpha: 1, duration: 2 }, "<");
 
         trigger_ble.addEventListener("mouseenter", () => t3_ble.play());
         trigger_ble.addEventListener("mouseleave", () => t3_ble.reverse());
 
         const t3_mouton = gsap.timeline({ paused: true });
-        t3_mouton.to(".carte-mouton", { x: 450, y: -195, duration: 2 })
+        t3_mouton.to(".carte-mouton", { x: 320, y: -35, duration: 2 })
             .to(".texte-mouton", { autoAlpha: 1, duration: 2 }, "<");
 
         trigger_mouton.addEventListener("mouseenter", () => t3_mouton.play());
         trigger_mouton.addEventListener("mouseleave", () => t3_mouton.reverse());
 
         const t3_roche = gsap.timeline({ paused: true });
-        t3_roche.to(".carte-roche", { x: 450, y: -205, duration: 2 })
+        t3_roche.to(".carte-roche", { x: 500, y: -90, duration: 2 })
             .to(".texte-roche", { autoAlpha: 1, duration: 2 }, "<");
 
         trigger_roche.addEventListener("mouseenter", () => t3_roche.play());
         trigger_roche.addEventListener("mouseleave", () => t3_roche.reverse());
 
         const t3_brique = gsap.timeline({ paused: true });
-        t3_brique.to(".carte-brique", { x: 550, y: -205, duration: 2 })
+        t3_brique.to(".carte-brique", { x:550, y: -125, duration: 2 })
             .to(".texte-brique", { autoAlpha: 1, duration: 2 }, "<");
 
         trigger_brique.addEventListener("mouseenter", () => t3_brique.play());
         trigger_brique.addEventListener("mouseleave", () => t3_brique.reverse());
 
         const t3_bois = gsap.timeline({ paused: true });
-        t3_bois.to(".carte-bois", { x: 350, y: -175, duration: 2 })
+        t3_bois.to(".carte-bois", { x: 250, y: -25, duration: 2 })
             .to(".texte-bois", { autoAlpha: 1, duration: 2 }, "<");
 
         trigger_bois.addEventListener("mouseenter", () => t3_bois.play());
