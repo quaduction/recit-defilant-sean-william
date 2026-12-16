@@ -2,14 +2,10 @@
 export const createNavigation = (sections) => {
     Vue.createApp({
         data() {
-            const isCompact = window.matchMedia(
-                "(max-width: 760px), (max-height: 560px)"
-            ).matches;
             return {
                 chapters: sections,
                 activeChapterIndex: 0,
-                isCompact,
-                isCollapsed: isCompact
+                isCollapsed: true
             }
         },
         methods: {
@@ -25,15 +21,6 @@ export const createNavigation = (sections) => {
             toggleNavigation() {
                 this.isCollapsed = !this.isCollapsed;
             },
-            updateLayout() {
-                const isCompact = window.matchMedia(
-                    "(max-width: 760px), (max-height: 560px)"
-                ).matches;
-                if (isCompact !== this.isCompact) {
-                    this.isCompact = isCompact;
-                    this.isCollapsed = isCompact;
-                }
-            },
             updateActive() {
                 const middle = window.innerHeight / 2;
                 this.chapters.forEach((chapter, index) => {
@@ -46,12 +33,10 @@ export const createNavigation = (sections) => {
         },
         mounted() {
             window.addEventListener("scroll", this.updateActive);
-            window.addEventListener("resize", this.updateLayout);
             this.updateActive();
         },
         beforeUnmount() {
             window.removeEventListener("scroll", this.updateActive);
-            window.removeEventListener("resize", this.updateLayout);
         },
     }).mount("#navigation");
 }
