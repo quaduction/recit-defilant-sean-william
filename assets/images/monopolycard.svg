@@ -1,0 +1,43 @@
+<svg width="100" height="145" viewBox="0 0 100 145" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="100" height="145" rx="5" fill="url(#paint0_radial_120_31)"/>
+<rect x="2.5" y="2.5" width="95" height="140" rx="2.5" stroke-width="5" stroke="white" stroke-opacity="0.6"/>
+<g filter="url(#filter0_d_120_31)">
+<g clip-path="url(#clip0_120_31)">
+<path d="M74.1011 68.8068H26.6404V94.6591H74.1011V68.8068Z" fill="#D9D9D9"/>
+<path d="M75.9551 64.0057H24.0449V68.4375H75.9551V64.0057Z" fill="#D9D9D9" stroke="black"/>
+<path d="M78.1798 95.0284H21.8202V99.4602H78.1798V95.0284Z" fill="#D9D9D9" stroke="black"/>
+<path d="M34.7978 68.8068H30.3483V94.6591H34.7978V68.8068Z" fill="black"/>
+<path d="M43.6966 68.8068H39.2472V94.6591H43.6966V68.8068Z" fill="black"/>
+<path d="M52.5955 68.8068H48.1461V94.6591H52.5955V68.8068Z" fill="black"/>
+<path d="M61.4944 68.8068H57.045V94.6591H61.4944V68.8068Z" fill="black"/>
+<path d="M70.3933 68.8068H65.9438V94.6591H70.3933V68.8068Z" fill="black"/>
+<path d="M82.6292 100.199H17.3708V104.631H82.6292V100.199Z" fill="#D9D9D9" stroke="black"/>
+<path d="M50.3708 40L77.3441 63.821H23.3975L50.3708 40Z" fill="#D9D9D9"/>
+<mask id="mask0_120_31" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="23" y="40" width="55" height="24">
+<path d="M50.3708 40L77.3441 63.821H23.3975L50.3708 40Z" fill="white"/>
+</mask>
+<g mask="url(#mask0_120_31)">
+<path d="M50.3708 40L77.3441 63.821H23.3975L50.3708 40Z" stroke-width="2" stroke="black"/>
+</g>
+</g>
+</g>
+<defs>
+<filter id="filter0_d_120_31" x="16" y="40" width="74" height="73" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dx="3" dy="4"/>
+<feGaussianBlur stdDeviation="2"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.37 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_120_31"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_120_31" result="shape"/>
+</filter>
+<radialGradient id="paint0_radial_120_31" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(50 72.5) rotate(90) scale(72.5 50)">
+<stop stop-color="#914ED3"/>
+<stop offset="1" stop-color="#4B286D"/>
+</radialGradient>
+<clipPath id="clip0_120_31">
+<rect width="66" height="65" fill="white" transform="translate(17 40)"/>
+</clipPath>
+</defs>
+</svg>
