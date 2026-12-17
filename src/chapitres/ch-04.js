@@ -3,9 +3,9 @@ import { createBoardHTML, generateBoard } from "../buildCatanBoard.js";
 
 export const createMedia = () => `
   <div class="info-panel left">Les routes sont placées sur les arêtes entre les tuiles.</div>
-  <div class="info-panel right">Les hameaux sont construits sur les coins des tuiles, à au moins deux arêtes d'intervalle.</div>
-  <div class="info-panel left">Lorsqu'un chiffre est lancé, les hameaux sur ses coins reçoivent une carte ressource.</div>
-  <div class="info-panel right">Les hameaux peuvent être améliorés en villes, qui produisent le double de ressources.</div>
+  <div class="info-panel right">Les villagex sont construits sur les coins des tuiles, à au moins deux arêtes d'intervalle.</div>
+  <div class="info-panel left">Lorsqu'un chiffre est lancé, les villagex sur ses coins reçoivent une carte ressource.</div>
+  <div class="info-panel right">Les villagex peuvent être améliorés en villes, qui produisent le double de ressources.</div>
   ${createBoardHTML()}
 `;
 
@@ -26,7 +26,7 @@ export const animate = (section) => {
         road.style.setProperty("--y", `${baseY - 41}px`);
         road.style.setProperty("--rz", "30deg");
 
-        // coin du haut: hameau (c'est un hameau en français?)
+        // coin du haut: village (c'est un village en français?)
         const settlement = document.createElement("div");
         settlement.className = "fcd3-object fcd3-plane fcd3-billboard building settlement";
         settlement.innerHTML = `<svg viewBox="0 0 24 24"><path d="M12 3L2 12h3v8h6v-6h2v6h6v-8h3L12 3z" fill="#D4A373" stroke="#8B5A2B" stroke-width="1.5"/></svg>`;
@@ -112,7 +112,7 @@ export const animate = (section) => {
         }, "<")
         .to(panels[0], { opacity: 0, y: -20, duration: 0.5 }, "+=1.2")
 
-        // Phase 3: hameau apparaît
+        // Phase 3: village apparaît
         .to(panels[1], { opacity: 1, y: 0, duration: 0.6 })
         .to(".building.settlement", { 
             "--y": "-=40px", 
