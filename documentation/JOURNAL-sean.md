@@ -60,3 +60,13 @@ Bloc 5
 - Dépôt testé (Dépot GitHub du récit de l'autre équipe) : https://github.com/Fatlys/recit-defilant-MohamedSadki-AdamBenFradj
 - Récit testé (Site web live du récit de l'autre équipe) : https://fatlys.github.io/recit-defilant-MohamedSadki-AdamBenFradj/
 - Mon rapport de tests croisés : https://github.com/Fatlys/recit-defilant-MohamedSadki-AdamBenFradj/issues/26
+
+## Bilan final
+1. Mon plus grand défi dans ce projet, et comment je l'ai surmonté.
+    Mon plus grand défi était de penser aux animations et de planifier comment les animer avec Gsap. J'ai utilisé certaines idées et exemples de mes co-équipiers pour me débloquer lorsque je ne savais plus où je voulais avancer avec mes animations.
+2. Ma plus grande fierté personnelle (un chapitre, une animation, un bout de code), et pourquoi.
+    Ma plus grande fierté est la barre de progression vue.js qui fonctionne correctement. Malgré que nous avions vu comment faire cette barre de progression en classe durant le bac à sable, j'avais décidé de devancer le bac à sable et compléter la barre de progression en regardant sa section directement. J'ai été surpris que la barre de progression fonctionne du premier coup.
+3. Notre collaboration : une chose qui a bien marché en équipe, et une chose que je ferais autrement.
+    Malgré le fait que nous étions trois, nous avions éviter la majorité des merge conflicts possible avec notre organisation de fichier et le fait que nous fessions des git merge souvent. J'organiserais les chapitres non en fonction des éléments graphiques à créer. Cela a mené à des animations de cartes assez génériques comme une seule personne était en charge de presque tous les chapitres de cartes.
+4. Ce que j'ai appris dans ce projet et que je vais réutiliser.
+    J'ai aimé apprendre Gsap et Vue. Il est possible que je vais les réutiliser plus tard.
