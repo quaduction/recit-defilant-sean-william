@@ -276,20 +276,64 @@ section {
   text-align: right;
 }
 
+/* Panneau de l'équipe */
 #equipe {
-  color: #252923;
+  padding: 2rem 1rem;
+  background: #000e4d;
+  color: #f4f4f5;
+  text-align: center;
 }
 
-.equipe-bouton {
+#equipe button {
   padding: 12px 24px;
   background: rgb(20 20 22 / 0.85);
-  color: #f4f4f5;
+  color: inherit;
   border: 1px solid #2c2c31;
   border-radius: 12px;
   font: inherit;
   cursor: pointer;
 }
 
-.equipe-bouton:hover {
+#equipe button:hover,
+#equipe .equipe-bouton[aria-expanded="true"] {
   background: #2c2c31;
+  color: var(--green);
+}
+
+#equipe button:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+.equipe-panneau {
+  max-width: 32rem;
+  margin: 1rem auto 0;
+  padding: 1.5rem;
+  background: rgb(20 20 22 / 0.85);
+  border: 1px solid #2c2c31;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.2);
+  font-size: 1.1rem;
+  line-height: 1.5;
+}
+
+.equipe-panneau h2 {
+  margin: 0 0 1rem;
+  color: var(--green);
+}
+
+.equipe-panneau ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+.equipe-panneau li {
+  padding: 0.75rem;
+  border-bottom: 1px solid #2c2c31;
+}
+
+.equipe-panneau p {
+  margin: 1rem 0;
 }

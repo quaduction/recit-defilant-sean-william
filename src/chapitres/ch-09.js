@@ -11,13 +11,13 @@ export const createMedia = () => `
     <div class="cartes">
       <div class="carte">
         <div class="carte-interieur">
-          <img class="dos" src="./assets/images/dos_carte_bonus.svg" alt="Dos de la carte">
+          <img class="dos" src="./assets/images/cardunknown.svg" alt="Dos de la carte">
           <img class="faceroute" src="./assets/images/longestroad.svg" alt="Route la plus longue">
         </div>
       </div>
       <div class="carte">
         <div class="carte-interieur">
-          <img class="dos" src="./assets/images/dos_carte_bonus.svg" alt="Dos de la carte">
+          <img class="dos" src="./assets/images/cardunknown.svg" alt="Dos de la carte">
           <img class="facearmy" src="./assets/images/largestarmy.svg" alt="Plus grande armée">
         </div>
       </div>
