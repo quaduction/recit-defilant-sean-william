@@ -1,13 +1,17 @@
 {
   "id": "cartes-speciales",
   "numero": 7,
-  "titre": "",
-  "responsable": "",
-  "texte": ["", ""],
-  "contenu": {
-    "calques": [
-      { "src": "assets/images/", "vitesse": "" },
-      { "src": "assets/images/", "vitesse": "" }
-    ]
-  }
+  "titre": "Les cartes spéciales",
+  "responsable": "Sean",
+  "texte": [
+    "En plus des cinq cartes ressources, Catane comporte des cartes spéciales, aussi appelées cartes de développement, que l'on achète à la banque au coût d'une laine, d'un blé et d'un minerai. Tant que le paquet en contient, n'importe quel joueur peut en acheter une à son tour. Le joueur les gardes cachée dans sa main.",
+    "Une carte spéciale ne peut être jouée qu'une seule fois par tour, et seulement avant le lancer de dés du joueur. Une fois jouée, elle est consommée, elle ne retourne pas à la banque. Il existe cinq types de cartes spéciales, chacune avec un effet puissant.",
+    "La carte chevalier permet de déplacer le voleur sur la tuile de votre choix et de voler une carte au hasard à un adversaire possédant un bâtiment sur cette tuile. Jouer trois chevaliers peut rapporter la carte « plus grande armée ». La carte monopole oblige tous les autres joueurs à vous remettre toutes leurs cartes d'une ressource de votre choix. La carte « +2 cartes » vous permet de prendre gratuitement deux cartes ressources dans la banque. La carte « +2 routes » vous permet de poser deux routes gratuitement, où vous le souhaitez. Enfin, la carte point de victoire rapporte un point de victoire caché dans votre main, révélé seulement à la fin de la partie.",
+    "Deux autres cartes spéciales rapportent deux points de victoire chacune : la route la plus longue, pour au moins cinq segments de route continus, et la plus grande armée, pour au moins trois chevaliers joués.",
+    "Déplacez le voleur où vous voulez et volez une carte au hasard à un adversaire. Trois chevaliers joués vous donnent la « plus grande armée » (2 points).",
+    "Tous les autres joueurs doivent vous remettre toutes leurs cartes d'une ressource de votre choix.",
+    "Prenez gratuitement deux cartes ressources de votre choix dans les réserves de la banque.",
+    "Posez gratuitement deux segments de route, n'importe où sur le plateau.",
+    "Un point de victoire caché dans votre main, qui ne se révèle qu'à la fin de la partie."
+  ]
 }

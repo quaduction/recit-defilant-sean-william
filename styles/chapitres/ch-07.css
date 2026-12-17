@@ -2,14 +2,208 @@
 #cartes-speciales {
     width: 100%;
     min-width: 15rem;
+    height: 700vh;
+    position: relative;
+}
+
+#cartes-speciales .pinned-container {
+    position: sticky;
+    top: 0;
     height: 100vh;
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#cartes-speciales .speciales-contenu {
+    width: 72rem;
+    margin: 0 auto;
+    padding: 1rem 0;
+    box-sizing: border-box;
 
     display: flex;
     flex-direction: column;
-    justify-content: center;
     align-items: center;
+    text-align: center;
+    gap: 0.75rem;
 }
 
-#recit .carte {
+#cartes-speciales .titre-cartes-speciales {
+    margin: 0;
+    font-size: 2.6rem;
+}
+
+#cartes-speciales .container-texte-anim,
+#cartes-speciales .container-texte-carte {
+    display: grid;
+}
+
+#cartes-speciales .container-texte-anim > *,
+#cartes-speciales .container-texte-carte > * {
+    grid-area: 1 / 1;
+    width: 100%;
+    margin: 0;
+    padding: 1rem 1.25rem;
+    box-sizing: border-box;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    color: #252923;
+    text-align: center;
+}
+
+#cartes-speciales .container-texte-anim {
+    width: 62rem;
+    min-height: 11em;
+}
+
+#cartes-speciales .container-texte-anim > * {
+    font-size: 1.2rem;
+    line-height: 1.45;
+}
+
+#cartes-speciales .scene-cartes {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+#cartes-speciales .container-texte-carte {
+    width: 46rem;
+    min-height: 6em;
+}
+
+#cartes-speciales .container-texte-carte > * {
+    font-size: 1.3rem;
+    line-height: 1.45;
+}
+
+#cartes-speciales .pile-cartes {
+    position: relative;
+    width: clamp(100px, 12vw, 150px);
+    aspect-ratio: 100 / 145;
+}
+
+#cartes-speciales .pile-cartes > div {
+    position: absolute;
+    inset: 0;
+}
+
+#cartes-speciales .carte {
+    width: 100%;
+    height: 100%;
+    border-radius: 6px;
+}
+
+#objectifs .carte {
     width: 7rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    #cartes-speciales .carte-interieur {
+        transition: none;
+    }
+
+    #cartes-speciales .carte:hover .carte-interieur {
+        transform: none;
+    }
+}
+
+#cartes-speciales .effet-carte {
+    position: absolute;
+    left: 33%;
+    top: 28%;
+    width: 34%;
+    aspect-ratio: 100 / 145;
+    z-index: 30;
+    pointer-events: none;
+}
+
+#cartes-speciales .effet-route {
+    position: absolute;
+    left: 8%;
+    right: 8%;
+    height: 12px;
+    background: #8b5a2b;
+    border: 1px solid #5c3a1e;
+    border-radius: 4px;
+    z-index: 30;
+    pointer-events: none;
+    transform-origin: center;
+}
+
+#cartes-speciales .effet-route-1 {
+    top: 58%;
+    rotate: -12deg;
+}
+
+#cartes-speciales .effet-route-2 {
+    top: 76%;
+    rotate: 8deg;
+}
+
+@media (max-width: 600px) and (orientation: portrait) {
+    #cartes-speciales .pile-cartes {
+        width: clamp(90px, 24vw, 130px);
+    }
+
+    #cartes-speciales .container-texte-anim {
+        min-height: 14em;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #cartes-speciales {
+        height: auto;
+        min-height: 100vh;
+    }
+
+    #cartes-speciales .pinned-container {
+        position: relative;
+        height: auto;
+        min-height: 100vh;
+        overflow: visible;
+        padding: 2rem 0;
+    }
+
+    #cartes-speciales .container-texte-anim,
+    #cartes-speciales .container-texte-carte {
+        display: block;
+        min-height: 0;
+    }
+
+    #cartes-speciales .container-texte-anim > *,
+    #cartes-speciales .container-texte-carte > * {
+        width: 46rem;
+        margin: 0 auto 0.75em;
+    }
+
+    #cartes-speciales .pile-cartes {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1rem;
+        width: 60rem;
+        aspect-ratio: auto;
+    }
+
+    #cartes-speciales .pile-cartes > div {
+        position: static;
+        width: clamp(80px, 16vw, 120px);
+        aspect-ratio: 100 / 145;
+    }
+
+    #cartes-speciales .effet-carte,
+    #cartes-speciales .effet-route {
+        display: none;
+    }
+
+    #cartes-speciales .carte-interieur {
+        transform: rotateY(180deg);
+    }
 }

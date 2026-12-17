@@ -1,13 +1,19 @@
 {
   "id": "echanges",
   "numero": 8,
-  "titre": "",
-  "responsable": "",
-  "texte": ["", ""],
-  "contenu": {
-    "calques": [
-      { "src": "assets/images/", "vitesse": "" },
-      { "src": "assets/images/", "vitesse": "" }
-    ]
-  }
+  "titre": "Les échanges",
+  "responsable": "Sean",
+  "texte": [
+    "Les joueurs et la banque peuvent s'échanger des cartes. Deux types d'échanges sont possibles : les échanges entre joueurs et les échanges avec la banque.",
+    "Entre joueurs, tout est permis : vous pouvez négocier librement n'importe quel taux d'échange, par exemple une brique contre une laine, ou deux blés contre un minerai. Il suffit de se mettre d'accord avec un autre joueur et de se passer les cartes.",
+    "Avec la banque, le taux est fixe : quatre cartes identiques contre une carte de votre choix, soit un échange 4 contre 1. Vous pouvez donc donner quatre cartes de bois pour recevoir une brique, par exemple. La banque possède des réserves de chaque ressource, autant de cartes que disponible dans un paquet, 19 de chaque carte resource et 25 cartes spéciales.",
+    "Si vous possédez un village ou une ville sur un port générique 3:1, vous échangez trois cartes identiques contre une seule avec la banque. Si vous contrôlez un port spécialisé de bois, laine, blé, brique ou minerai, vous ce sera le taux 2:1 pour cette ressource. Par exemple, deux cartes de laine contre n'importe quelle autre carte."
+  ],
+  "phases": [
+    "Échange entre joueurs : 1 brique contre 1 laine",
+    "Échange entre joueurs : 2 blés contre 1 minerai",
+    "Échange avec la banque : 4 briques contre 1 laine",
+    "Avec un port 3:1 : 3 blés contre 1 minerai",
+    "Avec un port laine 2:1 : 2 laines contre 1 bois"
+  ]
 }

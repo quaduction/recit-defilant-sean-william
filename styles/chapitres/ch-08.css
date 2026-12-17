@@ -1,24 +1,212 @@
 /* Chapitre 8 : responsable, Sean */
 #echanges {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-
-    /* Besoin pour pin */
-    margin-bottom: 300vh;
+    width: 100%;
+    min-width: 15rem;
+    height: 600vh;
+    position: relative;
 }
 
-.echanges-container-top {
+#echanges .pinned-container {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#echanges .echanges-contenu {
+    width: 72rem;
+    margin: 0 auto;
+    padding: 1rem 0;
+    box-sizing: border-box;
+
     display: flex;
     flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.75rem;
+}
+
+#echanges .titre-echanges {
+    margin: 0;
+    font-size: 2.6rem;
+}
+
+#echanges .container-texte-anim,
+#echanges .container-phase {
+    display: grid;
+}
+
+#echanges .container-texte-anim > *,
+#echanges .container-phase > * {
+    grid-area: 1 / 1;
+    width: 100%;
+    margin: 0;
+    padding: 1rem 1.25rem;
+    box-sizing: border-box;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    color: #252923;
+    text-align: center;
+}
+
+#echanges .container-texte-anim {
+    width: 62rem;
+    min-height: 11em;
+}
+
+#echanges .container-texte-anim > * {
+    font-size: 1.2rem;
+    line-height: 1.45;
+}
+
+#echanges .scene-echange {
+    position: relative;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+#echanges .container-phase {
+    width: 50rem;
+    min-height: 4em;
+}
+
+#echanges .container-phase > * {
+    font-size: 1.4rem;
+    font-weight: 600;
+}
+
+#echanges .echange-acteurs {
+    display: flex;
+    align-items: center;
     justify-content: center;
+    gap: 7rem;
+}
+
+#echanges .joueur {
+    position: relative;
+    display: flex;
+    flex-direction: column;
     align-items: center;
 }
 
-.echanges-container-bottom {
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-    align-items: center;
+#echanges .personne {
+    width: clamp(50px, 7vw, 80px);
+}
+
+#echanges .bank {
+    width: clamp(60px, 8vw, 100px);
+}
+
+#echanges .port-joueur {
+    position: absolute;
+    bottom: calc(100% + 0.5rem);
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    width: max-content;
+    padding: 0.25rem 0.75rem;
+    background: rgb(20 20 22 / 0.85);
+    border: 1px solid #2c2c31;
+    border-radius: 999px;
+    font-size: 0.95rem;
+    white-space: nowrap;
+    transform-origin: bottom center;
+}
+
+#echanges .piste-cartes {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+#echanges .carte-volante {
+    position: absolute;
+    top: 55%;
+    width: clamp(50px, 7vw, 80px);
+    aspect-ratio: 100 / 145;
+    opacity: 0;
+    filter: drop-shadow(0 6px 10px rgb(0 0 0 / 0.35));
+}
+
+#echanges .depart-gauche {
+    left: 32%;
+}
+
+#echanges .depart-banque {
+    left: 50%;
+}
+
+#echanges .depart-droite {
+    left: 68%;
+}
+
+@media (max-width: 600px) and (orientation: portrait) {
+    #echanges .echange-acteurs {
+        gap: 1.5rem;
+    }
+
+    #echanges .carte-volante {
+        width: clamp(40px, 12vw, 60px);
+    }
+
+    #echanges .container-texte-anim {
+        min-height: 14em;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #echanges {
+        height: auto;
+        min-height: 100vh;
+    }
+
+    #echanges .pinned-container {
+        position: relative;
+        height: auto;
+        min-height: 100vh;
+        overflow: visible;
+        padding: 2rem 0;
+    }
+
+    #echanges .container-texte-anim,
+    #echanges .container-phase {
+        display: block;
+        min-height: 0;
+    }
+
+    #echanges .container-texte-anim > *,
+    #echanges .container-phase > * {
+        width: 46rem;
+        margin: 0 auto 0.5em;
+    }
+
+    #echanges .piste-cartes {
+        position: static;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.5rem;
+        margin-top: 1rem;
+    }
+
+    #echanges .carte-volante {
+        position: static;
+        width: clamp(45px, 10vw, 70px);
+        opacity: 1;
+    }
+
+    #echanges .port-joueur {
+        position: static;
+        display: inline-block;
+        margin: 0 0.25rem 0.5rem;
+    }
 }

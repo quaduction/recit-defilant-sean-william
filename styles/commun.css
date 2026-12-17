@@ -77,6 +77,11 @@ section {
 .carte .carte-ble,
 .carte .carte-mouton,
 .carte .carte-speciale,
+.carte .carte-chevalier,
+.carte .carte-monopole,
+.carte .carte-deuxcartes,
+.carte .carte-routes,
+.carte .carte-victoire,
 .carte-echange-sheep,
 .carte-echange-brique {
   transform: rotateY(180deg);

@@ -28,7 +28,7 @@ const loadChapters = () => {
     return Promise.all(chapters);
 };
 
-const createChapter = (ch, mod) => `<section id="${ch.id}">${mod.createMedia()}</section>`;
+const createChapter = (ch, mod) => `<section id="${ch.id}">${mod.createMedia(ch)}</section>`;
 
 const init = async () => {
     // 1. Charger les chapitres (voir « Du JSON aux chapitres »)

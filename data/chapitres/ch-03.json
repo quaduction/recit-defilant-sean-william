@@ -1,13 +1,17 @@
 {
   "id": "resources",
   "numero": 3,
-  "titre": "",
-  "responsable": "",
-  "texte": ["", ""],
-  "contenu": {
-    "calques": [
-      { "src": "assets/images/", "vitesse": "" },
-      { "src": "assets/images/", "vitesse": "" }
-    ]
-  }
+  "titre": "Les cartes ressources",
+  "responsable": "Sean",
+  "texte": [
+    "Sur l'île de Catane, cinq ressources sont à la base de toute colonie : le bois, la laine, le blé, la brique et le minerai. Chacune est représentée par une carte ressource, que les joueurs obtiennent à travers la partie et dépensent pour construire et améliorer leurs bâtiments et acheter des cartes spéciales.",
+    "Contrairement aux cartes spéciales, les cartes ressources ne s'achètent pas : elles sont produites par les tuiles du plateau. À chaque tour, le joueur correspondant lance les deux dés. Pour chaque tuile dont le jeton porte le nombre obtenu, chaque joueur possédant un village ou une ville sur cette tuile reçoit une carte de la ressource produite par la tuile. Un village rapporte une seule carte, tandis qu'une ville en rapporte deux. Plusieurs villages ou villes peuvent collecter la même ressource.",
+    "Le bois provient des forêts, la laine des pâturages, le blé des champs, la brique des collines d'argile et le minerai des montagnes.",
+    "Les cartes ressources servent à construire des routes, des villagex et des villes, ainsi qu'à acheter des cartes spéciales. Elles peuvent aussi s'échanger librement entre joueurs ou contre la banque.",
+    "Le bois provient des tuiles forêt. Il sert à construire des routes et des villages, et entre dans le coût des cartes spéciales.",
+    "La laine provient des pâturages. Elle sert à bâtir des villages et des villes, et à acheter des cartes spéciales.",
+    "Le blé provient des champs de blé. Il sert à améliorer les villages en villes et à acheter des cartes spéciales.",
+    "La brique provient des carrières de briques. Elle sert surtout à construire des routes et des villages.",
+    "Le minerai provient des carrières de roche. Il est indispensable pour bâtir des villes et acheter des cartes spéciales."
+  ]
 }
