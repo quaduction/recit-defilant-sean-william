@@ -29,7 +29,7 @@ Le récit explique globalement ce qu'est le jeu de société *Les Colons de Cata
 | 5 | Dés              | Expliquer le role du dé.                                                         | Rouler les dés 3D                      | Dés 3D                      | William     |
 | 6 | Voleur           | Expliquer le role du voleur.                                                     | CSS au defilement                      | Voleur et dés               | Felipe      |
 | 7 | Cartes spéciales | Expliquer les cartes spéciales.                                                  | GSAP + ScrollTrigger, piger les cartes | 5 Cartes                    | Sean        |
-| 8 | Échanges         | Expliquer les échanges entre joueurs, la banque et les ports.                    | IntersectionObserver                   | Banque                      | Sean        |
+| 8 | Échanges         | Expliquer les échanges entre joueurs, la banque et les ports.                    | GSAP + ScrollTrigger                   | Banque                      | Sean        |
 | 9 | Objectifs        | Expliquer 10 point pour gagner, route la plus longue, plus grande armée et carte | CSS au defilement                      | Bâtiments et 2 cartes bonus | Felipe      |
 
 ## 4. La matrice de responsabilités

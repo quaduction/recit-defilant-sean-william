@@ -9,7 +9,7 @@
 # Questions Blocs
 Bloc 2
 1. Qu'est-ce que j'ai accompli depuis le dernier bloc? (Vous pouvez faire référence à vos commits.)
-    La structure commune et une animation de test.
+    La structure [commune](https://github.com/quaduction/recit-defilant-sean-william/commit/d57c6848b74d399c8185a07b2d64c43f3da900dc) et une animation de test.
 2. Quelle a été ma principale difficulté et comment je l'ai surmontée?
     Je n'ai pas rencontré de difficultés.
 3. Qu'est-ce que j'ai appris que je ne savais pas avant?
@@ -31,15 +31,27 @@ Bloc 3
 5. Si j'ai utilisé l'IA comme source pour un média : qu'est-ce que j'ai préparé moi-même, et qu'est-ce que ça m'a appris?
     Je n'ai pas utilisé l'IA.
 
-Bloc 1
+Bloc 4
 1. Qu'est-ce que j'ai accompli depuis le dernier bloc? (Vous pouvez faire référence à vos commits.)
-    Le style commun du texte et du fond, la barre de progression, exporter les chapitres et animations dans les nouvelles fonctions.
+    Le style commun du texte et du [fond](https://github.com/quaduction/recit-defilant-sean-william/commit/1ca8e556bd3473701e960f6258de21fdb3cc0071), la [barre de progression](https://github.com/quaduction/recit-defilant-sean-william/commit/05ddd79b53c3af9fecb61eb0d31f8963c5495adf), exporter les chapitres et animations dans les nouvelles fonctions.
 2. Quelle a été ma principale difficulté et comment je l'ai surmontée?
     Ma difficulté principale a été de devoir réaliser que personne avant moi n'avais importé vue, donc mes tests sur ma composante vue ne se manifestaient pas.
 3. Qu'est-ce que j'ai appris que je ne savais pas avant?
     J'ai appris à utiliser vue.js pour implémenter une barre de progression.
 4. Quelle est ma prochaine étape concrète?
     Finir d'animer et polir les chapitres.
+5. Si j'ai utilisé l'IA comme source pour un média : qu'est-ce que j'ai préparé moi-même, et qu'est-ce que ça m'a appris?
+    Je n'ai pas utilisé l'IA.
+
+Bloc 5
+1. Qu'est-ce que j'ai accompli depuis le dernier bloc? (Vous pouvez faire référence à vos commits.)
+    La finalisation précise de mes animations et l'[optimisation](https://github.com/quaduction/recit-defilant-sean-william/commit/e5b8c836b709ab8a3786f6055bb2d705c7c35e89) des [medias](https://github.com/quaduction/recit-defilant-sean-william/commit/825cb8711e7b43312d304b77b8dbf596c126540a) de 1.2mb à 0.2mb.
+2. Quelle a été ma principale difficulté et comment je l'ai surmontée?
+    Ma difficulté principale a été de préparer une longue timeline gsap (ch. 8) que j'ai du diviser en phases et garder responsive.
+3. Qu'est-ce que j'ai appris que je ne savais pas avant?
+    J'ai appris que ajouter un chiffre après "<" dans les arguments d'un .to pour une animation gsap offre un delai avant de jouer l'animation qui devrait jouer en même temps.
+4. Quelle est ma prochaine étape concrète?
+    Présenter le projet.
 5. Si j'ai utilisé l'IA comme source pour un média : qu'est-ce que j'ai préparé moi-même, et qu'est-ce que ça m'a appris?
     Je n'ai pas utilisé l'IA.
 
